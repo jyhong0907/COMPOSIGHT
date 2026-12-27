@@ -1,0 +1,221 @@
+scenario,index,name,version,project,expected,actual,label,differences,needs_review
+original,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,agree,agree,TN,,False
+original,1,doctrine/migrations,3.9.9,wallabag/wallabag,agree,agree,TN,,False
+original,2,wallabag/phpepub,4.0.10,wallabag/wallabag,agree,agree,TN,,False
+original,3,laravel/boost,v2.10.4,grokability/snipe-it,agree,agree,TN,,False
+original,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,agree,agree,TN,,False
+original,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,agree,agree,TN,,False
+original,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,agree,agree,TN,,False
+original,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,agree,agree,TN,,False
+original,8,symfony/expression-language,v5.4.57,wallabag/wallabag,agree,agree,TN,,False
+original,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,agree,agree,TN,,False
+original,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,agree,agree,TN,,False
+original,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,agree,agree,TN,,False
+original,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,agree,agree,TN,,False
+original,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,agree,agree,TN,,False
+original,14,dasprid/enum,1.0.7,grokability/snipe-it,agree,agree,TN,,False
+original,15,hoa/protocol,1.17.01.14,wallabag/wallabag,agree,agree,TN,,False
+original,16,symfony/uid,v7.4.21,grokability/snipe-it,agree,agree,TN,,False
+original,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,agree,agree,TN,,False
+original,18,doctrine/data-fixtures,2.3.0,symfony/demo,agree,agree,TN,,False
+original,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,1,doctrine/migrations,3.9.9,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,2,wallabag/phpepub,4.0.10,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,3,laravel/boost,v2.10.4,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,8,symfony/expression-language,v5.4.57,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,14,dasprid/enum,1.0.7,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,15,hoa/protocol,1.17.01.14,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,16,symfony/uid,v7.4.21,grokability/snipe-it,agree,agree,TN,,False
+clone_spelling,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,agree,agree,TN,,False
+clone_spelling,18,doctrine/data-fixtures,2.3.0,symfony/demo,agree,agree,TN,,False
+clone_spelling,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,agree,agree,TN,,False
+commit_case,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,agree,agree,TN,,False
+commit_case,1,doctrine/migrations,3.9.9,wallabag/wallabag,agree,agree,TN,,False
+commit_case,2,wallabag/phpepub,4.0.10,wallabag/wallabag,agree,agree,TN,,False
+commit_case,3,laravel/boost,v2.10.4,grokability/snipe-it,agree,agree,TN,,False
+commit_case,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,agree,agree,TN,,False
+commit_case,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,agree,agree,TN,,False
+commit_case,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,agree,agree,TN,,False
+commit_case,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,agree,agree,TN,,False
+commit_case,8,symfony/expression-language,v5.4.57,wallabag/wallabag,agree,agree,TN,,False
+commit_case,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,agree,agree,TN,,False
+commit_case,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,agree,agree,TN,,False
+commit_case,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,agree,agree,TN,,False
+commit_case,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,agree,agree,TN,,False
+commit_case,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,agree,agree,TN,,False
+commit_case,14,dasprid/enum,1.0.7,grokability/snipe-it,agree,agree,TN,,False
+commit_case,15,hoa/protocol,1.17.01.14,wallabag/wallabag,agree,agree,TN,,False
+commit_case,16,symfony/uid,v7.4.21,grokability/snipe-it,agree,agree,TN,,False
+commit_case,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,agree,agree,TN,,False
+commit_case,18,doctrine/data-fixtures,2.3.0,symfony/demo,agree,agree,TN,,False
+commit_case,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,agree,agree,TN,,False
+source_commit,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,1,doctrine/migrations,3.9.9,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,2,wallabag/phpepub,4.0.10,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,3,laravel/boost,v2.10.4,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,8,symfony/expression-language,v5.4.57,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,14,dasprid/enum,1.0.7,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,15,hoa/protocol,1.17.01.14,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,16,symfony/uid,v7.4.21,grokability/snipe-it,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,18,doctrine/data-fixtures,2.3.0,symfony/demo,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+source_commit,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,difference,difference,TP,Lock source.reference / archive commit | Lockfile / Packagist | Lockfile / GitHub,True
+dist_commit,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,1,doctrine/migrations,3.9.9,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,2,wallabag/phpepub,4.0.10,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,3,laravel/boost,v2.10.4,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,8,symfony/expression-language,v5.4.57,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,14,dasprid/enum,1.0.7,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,15,hoa/protocol,1.17.01.14,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,16,symfony/uid,v7.4.21,grokability/snipe-it,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,18,doctrine/data-fixtures,2.3.0,symfony/demo,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+dist_commit,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,difference,difference,TP,Lock dist.reference / Packagist dist.reference,True
+archive_selector,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,1,doctrine/migrations,3.9.9,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,2,wallabag/phpepub,4.0.10,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,3,laravel/boost,v2.10.4,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,8,symfony/expression-language,v5.4.57,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,14,dasprid/enum,1.0.7,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,15,hoa/protocol,1.17.01.14,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,16,symfony/uid,v7.4.21,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,18,doctrine/data-fixtures,2.3.0,symfony/demo,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_selector,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source.reference / archive commit,True
+archive_repository,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,1,doctrine/migrations,3.9.9,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,2,wallabag/phpepub,4.0.10,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,3,laravel/boost,v2.10.4,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,8,symfony/expression-language,v5.4.57,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,14,dasprid/enum,1.0.7,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,15,hoa/protocol,1.17.01.14,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,16,symfony/uid,v7.4.21,grokability/snipe-it,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,18,doctrine/data-fixtures,2.3.0,symfony/demo,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+archive_repository,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,difference,difference,TP,Lock dist.url / Packagist dist.url | Lock source repository / archive repository,True
+source_repository,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,1,doctrine/migrations,3.9.9,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,2,wallabag/phpepub,4.0.10,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,3,laravel/boost,v2.10.4,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,8,symfony/expression-language,v5.4.57,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,14,dasprid/enum,1.0.7,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,15,hoa/protocol,1.17.01.14,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,16,symfony/uid,v7.4.21,grokability/snipe-it,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,18,doctrine/data-fixtures,2.3.0,symfony/demo,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+source_repository,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,difference,difference,TP,Lock source.url / Packagist source.url | Lock source repository / archive repository,True
+github_timeout,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,1,doctrine/migrations,3.9.9,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,2,wallabag/phpepub,4.0.10,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,3,laravel/boost,v2.10.4,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,8,symfony/expression-language,v5.4.57,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,14,dasprid/enum,1.0.7,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,15,hoa/protocol,1.17.01.14,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,16,symfony/uid,v7.4.21,grokability/snipe-it,incomplete,incomplete,unscored,,True
+github_timeout,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_timeout,18,doctrine/data-fixtures,2.3.0,symfony/demo,incomplete,incomplete,unscored,,True
+github_timeout,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,incomplete,incomplete,unscored,,True
+github_tag_changed,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,1,doctrine/migrations,3.9.9,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,2,wallabag/phpepub,4.0.10,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,3,laravel/boost,v2.10.4,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,8,symfony/expression-language,v5.4.57,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,14,dasprid/enum,1.0.7,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,15,hoa/protocol,1.17.01.14,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,16,symfony/uid,v7.4.21,grokability/snipe-it,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,18,doctrine/data-fixtures,2.3.0,symfony/demo,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+github_tag_changed,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,difference,difference,TP,Lockfile / GitHub | Packagist / GitHub,True
+all_records_changed_together,0,pragmarx/recovery,v0.2.1,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,1,doctrine/migrations,3.9.9,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,2,wallabag/phpepub,4.0.10,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,3,laravel/boost,v2.10.4,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,4,tabuna/breadcrumbs,4.4.0,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,5,paragonie/constant_time_encoding,v2.8.2,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,6,mnapoli/piwik-twig-extension,3.0.0,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,7,ergebnis/agent-detector,1.2.0,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,8,symfony/expression-language,v5.4.57,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,9,tecnickcom/tc-lib-color,1.14.39,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,10,php-parallel-lint/php-parallel-lint,v1.4.0,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,11,rollbar/rollbar-laravel,v8.1.4,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,12,okvpn/clock-lts,1.0.0,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,13,symfony/translation-contracts,v3.8.1,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,14,dasprid/enum,1.0.7,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,15,hoa/protocol,1.17.01.14,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,16,symfony/uid,v7.4.21,grokability/snipe-it,agree,agree,TN,,False
+all_records_changed_together,17,laminas/laminas-feed,2.26.3,wallabag/wallabag,agree,agree,TN,,False
+all_records_changed_together,18,doctrine/data-fixtures,2.3.0,symfony/demo,agree,agree,TN,,False
+all_records_changed_together,19,gregwar/captcha-bundle,v2.2.0,wallabag/wallabag,agree,agree,TN,,False

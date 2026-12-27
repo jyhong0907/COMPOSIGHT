@@ -1,0 +1,1402 @@
+{
+  "packages": [
+    {
+      "name": "pragmarx/recovery",
+      "version": "v0.2.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/antonioribeiro/recovery.git",
+        "reference": "b5ce4082f059afac6761714a84497816f45271cc"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/antonioribeiro/recovery/zipball/05ce4082f059afac6761714a84497816f45271cc",
+        "reference": "b5ce4082f059afac6761714a84497816f45271cc",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=7.0",
+        "pragmarx/random": "~0.1"
+      },
+      "require-dev": {
+        "phpunit/phpunit": ">=5.4.3",
+        "squizlabs/php_codesniffer": "^2.3",
+        "tightenco/collect": "^5.0"
+      },
+      "suggest": {
+        "tightenco/collect": "Allows to generate recovery codes as collections"
+      },
+      "type": "library",
+      "extra": {
+        "branch-alias": {
+          "dev-master": "1.0-dev"
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "PragmaRX\\Recovery\\": "src"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Antonio Carlos Ribeiro",
+          "email": "acr@antoniocarlosribeiro.com",
+          "homepage": "https://antoniocarlosribeiro.com",
+          "role": "Developer"
+        }
+      ],
+      "description": "Create recovery codes for two factor auth",
+      "homepage": "https://github.com/antonioribeiro/recovery",
+      "keywords": [
+        "2fa",
+        "account recovery",
+        "auth",
+        "backup codes",
+        "google2fa",
+        "pragmarx",
+        "recovery",
+        "recovery codes",
+        "two factor auth"
+      ],
+      "support": {
+        "issues": "https://github.com/antonioribeiro/recovery/issues",
+        "source": "https://github.com/antonioribeiro/recovery/tree/v0.2.1"
+      },
+      "time": "2021-08-15T12:26:51+00:00"
+    },
+    {
+      "name": "doctrine/migrations",
+      "version": "3.9.9",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/doctrine/migrations.git",
+        "reference": "5749e371aa864ce6578a8fa9167e5aa6e676ba6f"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/doctrine/migrations/zipball/0749e371aa864ce6578a8fa9167e5aa6e676ba6f",
+        "reference": "5749e371aa864ce6578a8fa9167e5aa6e676ba6f",
+        "shasum": ""
+      },
+      "require": {
+        "composer-runtime-api": "^2",
+        "doctrine/dbal": "^3.6 || ^4",
+        "doctrine/deprecations": "^0.5.3 || ^1",
+        "doctrine/event-manager": "^1.2 || ^2.0",
+        "php": "^8.1",
+        "psr/log": "^1.1.3 || ^2 || ^3",
+        "symfony/console": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+        "symfony/stopwatch": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+        "symfony/var-exporter": "^6.2 || ^7.0 || ^8.0"
+      },
+      "conflict": {
+        "doctrine/orm": "<2.12 || >=4"
+      },
+      "require-dev": {
+        "doctrine/coding-standard": "^14",
+        "doctrine/orm": "^2.13 || ^3",
+        "doctrine/persistence": "^2 || ^3 || ^4",
+        "doctrine/sql-formatter": "^1.0",
+        "ext-pdo_sqlite": "*",
+        "fig/log-test": "^1",
+        "phpstan/phpstan": "^2",
+        "phpstan/phpstan-deprecation-rules": "^2",
+        "phpstan/phpstan-phpunit": "^2",
+        "phpstan/phpstan-strict-rules": "^2",
+        "phpstan/phpstan-symfony": "^2",
+        "phpunit/phpunit": "^10.3 || ^11.0 || ^12.0",
+        "symfony/cache": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+        "symfony/process": "^5.4 || ^6.0 || ^7.0 || ^8.0",
+        "symfony/yaml": "^5.4 || ^6.0 || ^7.0 || ^8.0"
+      },
+      "suggest": {
+        "doctrine/sql-formatter": "Allows to generate formatted SQL with the diff command.",
+        "symfony/yaml": "Allows the use of yaml for migration configuration files."
+      },
+      "bin": [
+        "bin/doctrine-migrations"
+      ],
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Doctrine\\Migrations\\": "src"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Benjamin Eberlei",
+          "email": "kontakt@beberlei.de"
+        },
+        {
+          "name": "Jonathan Wage",
+          "email": "jonwage@gmail.com"
+        },
+        {
+          "name": "Michael Simonson",
+          "email": "contact@mikesimonson.com"
+        }
+      ],
+      "description": "PHP Doctrine Migrations project offer additional functionality on top of the database abstraction layer (DBAL) for versioning your database schema and easily deploying changes to it. It is a very easy to use and a powerful tool.",
+      "homepage": "https://www.doctrine-project.org/projects/migrations.html",
+      "keywords": [
+        "database",
+        "dbal",
+        "migrations"
+      ],
+      "support": {
+        "issues": "https://github.com/doctrine/migrations/issues",
+        "source": "https://github.com/doctrine/migrations/tree/3.9.9"
+      },
+      "funding": [
+        {
+          "url": "https://www.doctrine-project.org/sponsorship.html",
+          "type": "custom"
+        },
+        {
+          "url": "https://www.patreon.com/phpdoctrine",
+          "type": "patreon"
+        },
+        {
+          "url": "https://tidelift.com/funding/github/packagist/doctrine%2Fmigrations",
+          "type": "tidelift"
+        }
+      ],
+      "time": "2026-11-22T11:20:36+00:00"
+    },
+    {
+      "name": "wallabag/phpepub",
+      "version": "4.0.10",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/wallabag/PHPePub.git",
+        "reference": "1f74a5c113ffbea199cfca34e6521a08e6f67445"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/wallabag/PHPePub/zipball/0f74a5c113ffbea199cfca34e6521a08e6f67445",
+        "reference": "1f74a5c113ffbea199cfca34e6521a08e6f67445",
+        "shasum": ""
+      },
+      "require": {
+        "grandt/phpresizegif": "~1.0.3",
+        "grandt/relativepath": "~1.0.1",
+        "masterminds/html5": "~2.3",
+        "php": ">=5.3.0",
+        "phpzip/phpzip": "~2.0.7"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "PHPePub\\": "src/PHPePub"
+        },
+        "classmap": [
+          "src/lib.uuid.php"
+        ]
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "LGPL-2.1"
+      ],
+      "authors": [
+        {
+          "name": "A. Grandt",
+          "email": "php@grandt.com",
+          "homepage": "http://grandt.com",
+          "role": "Developer"
+        },
+        {
+          "name": "An, Hyeong-woo",
+          "email": "mail@mytory.net",
+          "homepage": "https://mytory.net",
+          "role": "Contributor"
+        },
+        {
+          "name": "Daniel Berthereau",
+          "email": "daniel.composer@berthereau.net",
+          "role": "Contributor"
+        },
+        {
+          "name": "Kevin Decherf",
+          "homepage": "https://kdecherf.com",
+          "role": "Contributor"
+        }
+      ],
+      "description": "Package to create and stream e-books in the ePub 2.0 and 3.0 formats.",
+      "homepage": "https://github.com/wallabag/PHPePub",
+      "keywords": [
+        "e-book",
+        "epub"
+      ],
+      "support": {
+        "issues": "https://github.com/wallabag/PHPePub/issues",
+        "source": "https://github.com/wallabag/PHPePub/tree/4.0.10"
+      },
+      "time": "2022-03-21T19:27:18+00:00"
+    },
+    {
+      "name": "laravel/boost",
+      "version": "v2.10.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/laravel/boost.git",
+        "reference": "9cd5e7d81300b5dee4c8b1619ec4b36f4a6367fd"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/laravel/boost/zipball/0cd5e7d81300b5dee4c8b1619ec4b36f4a6367fd",
+        "reference": "9cd5e7d81300b5dee4c8b1619ec4b36f4a6367fd",
+        "shasum": ""
+      },
+      "require": {
+        "guzzlehttp/guzzle": "^7.9|^8.0",
+        "illuminate/console": "^11.45.3|^12.41.1|^13.0",
+        "illuminate/contracts": "^11.45.3|^12.41.1|^13.0",
+        "illuminate/routing": "^11.45.3|^12.41.1|^13.0",
+        "illuminate/support": "^11.45.3|^12.41.1|^13.0",
+        "laravel/mcp": "^0.7.1|^0.8.0|^0.9.0|^1.0",
+        "laravel/prompts": "^0.3.10",
+        "laravel/roster": "^1.0.0",
+        "php": "^8.2"
+      },
+      "require-dev": {
+        "jasonmccreary/double": "^1.0",
+        "laravel/pint": "^1.27.0",
+        "mockery/mockery": "^1.6.12",
+        "orchestra/testbench": "^9.15.0|^10.6|^11.0",
+        "pestphp/pest": "^2.36.0|^3.8.4|^4.1.5|^5.3.3",
+        "phpstan/phpstan": "^2.1.27",
+        "rector/rector": "^2.1"
+      },
+      "type": "library",
+      "extra": {
+        "laravel": {
+          "providers": [
+            "Laravel\\Boost\\BoostServiceProvider"
+          ]
+        },
+        "branch-alias": {
+          "dev-master": "1.x-dev"
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "Laravel\\Boost\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "description": "Laravel Boost accelerates AI-assisted development by providing the essential context and structure that AI needs to generate high-quality, Laravel-specific code.",
+      "homepage": "https://github.com/laravel/boost",
+      "keywords": [
+        "ai",
+        "dev",
+        "laravel"
+      ],
+      "support": {
+        "issues": "https://github.com/laravel/boost/issues",
+        "source": "https://github.com/laravel/boost"
+      },
+      "time": "2026-10-29T18:31:16+00:00",
+      "published-time": "2026-10-29T18:32:20+00:00"
+    },
+    {
+      "name": "tabuna/breadcrumbs",
+      "version": "4.4.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tabuna/breadcrumbs.git",
+        "reference": "120322c2ca2032233a7fd214739c1e8edb70f8a4"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/tabuna/breadcrumbs/zipball/020322c2ca2032233a7fd214739c1e8edb70f8a4",
+        "reference": "120322c2ca2032233a7fd214739c1e8edb70f8a4",
+        "shasum": ""
+      },
+      "require": {
+        "ext-json": "*",
+        "laravel/framework": "^10.0|^11.0|^12.0|^13.0",
+        "laravel/serializable-closure": "^1.0|^2.0",
+        "php": "^8.1"
+      },
+      "require-dev": {
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "phpunit/php-code-coverage": "^10.|^11.0|^12.0",
+        "phpunit/phpunit": "^10.5|^11.0|^12.0",
+        "vimeo/psalm": "^5.0|^6.0"
+      },
+      "type": "library",
+      "extra": {
+        "laravel": {
+          "aliases": {
+            "Breadcrumbs": "Tabuna\\Breadcrumbs\\Breadcrumbs"
+          },
+          "providers": [
+            "Tabuna\\Breadcrumbs\\BreadcrumbsServiceProvider"
+          ]
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "Tabuna\\Breadcrumbs\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Alexandr Chernyaev",
+          "email": "bliz48rus@gmail.com"
+        },
+        {
+          "name": "Dwight Watson",
+          "email": "dwight@studentservices.com.au"
+        },
+        {
+          "name": "Dave James Miller",
+          "email": "dave@davejamesmiller.com"
+        }
+      ],
+      "description": "An easy way to add breadcrumbs to your Laravel app.",
+      "support": {
+        "issues": "https://github.com/tabuna/breadcrumbs/issues",
+        "source": "https://github.com/tabuna/breadcrumbs/tree/4.4.0"
+      },
+      "time": "2026-03-18T05:38:07+00:00"
+    },
+    {
+      "name": "paragonie/constant_time_encoding",
+      "version": "v2.8.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/paragonie/constant_time_encoding.git",
+        "reference": "e30811f7bc69e4b5b6d5783e712c06c8eabf0226"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/paragonie/constant_time_encoding/zipball/030811f7bc69e4b5b6d5783e712c06c8eabf0226",
+        "reference": "e30811f7bc69e4b5b6d5783e712c06c8eabf0226",
+        "shasum": ""
+      },
+      "require": {
+        "php": "^7|^8"
+      },
+      "require-dev": {
+        "phpunit/phpunit": "^6|^7|^8|^9",
+        "vimeo/psalm": "^1|^2|^3|^4"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "ParagonIE\\ConstantTime\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Paragon Initiative Enterprises",
+          "email": "security@paragonie.com",
+          "homepage": "https://paragonie.com",
+          "role": "Maintainer"
+        },
+        {
+          "name": "Steve 'Sc00bz' Thomas",
+          "email": "steve@tobtu.com",
+          "homepage": "https://www.tobtu.com",
+          "role": "Original Developer"
+        }
+      ],
+      "description": "Constant-time Implementations of RFC 4648 Encoding (Base-64, Base-32, Base-16)",
+      "keywords": [
+        "base16",
+        "base32",
+        "base32_decode",
+        "base32_encode",
+        "base64",
+        "base64_decode",
+        "base64_encode",
+        "bin2hex",
+        "encoding",
+        "hex",
+        "hex2bin",
+        "rfc4648"
+      ],
+      "support": {
+        "email": "info@paragonie.com",
+        "issues": "https://github.com/paragonie/constant_time_encoding/issues",
+        "source": "https://github.com/paragonie/constant_time_encoding"
+      },
+      "time": "2025-09-24T15:12:37+00:00"
+    },
+    {
+      "name": "mnapoli/piwik-twig-extension",
+      "version": "3.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/mnapoli/MatomoTwigExtension.git",
+        "reference": "472fd49157d64e78081b7a626095ea989cae8471"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/mnapoli/MatomoTwigExtension/zipball/072fd49157d64e78081b7a626095ea989cae8471",
+        "reference": "472fd49157d64e78081b7a626095ea989cae8471",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=7.0",
+        "twig/twig": "~2.10|~3.0"
+      },
+      "require-dev": {
+        "friendsofphp/php-cs-fixer": "~2.13",
+        "php-coveralls/php-coveralls": "^2.0",
+        "symfony/phpunit-bridge": "^5.0"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "MatomoTwigExtension\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "description": "This library integrates Matomo into Twig",
+      "support": {
+        "issues": "https://github.com/mnapoli/MatomoTwigExtension/issues",
+        "source": "https://github.com/mnapoli/MatomoTwigExtension/tree/3.0.0"
+      },
+      "time": "2020-04-24T14:45:43+00:00"
+    },
+    {
+      "name": "ergebnis/agent-detector",
+      "version": "1.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ergebnis/agent-detector.git",
+        "reference": "e211f17928c8b95a51e06040792d57f5462fb271"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/ergebnis/agent-detector/zipball/0211f17928c8b95a51e06040792d57f5462fb271",
+        "reference": "e211f17928c8b95a51e06040792d57f5462fb271",
+        "shasum": ""
+      },
+      "require": {
+        "php": "~7.4.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
+      },
+      "require-dev": {
+        "ergebnis/composer-normalize": "^2.51.0",
+        "ergebnis/license": "^2.7.0",
+        "ergebnis/php-cs-fixer-config": "^6.60.2",
+        "ergebnis/phpstan-rules": "^2.13.1",
+        "ergebnis/phpunit-slow-test-detector": "^2.24.0",
+        "ergebnis/rector-rules": "^1.18.1",
+        "fakerphp/faker": "^1.24.1",
+        "infection/infection": "^0.26.6",
+        "phpstan/extension-installer": "^1.4.3",
+        "phpstan/phpstan": "^2.1.54",
+        "phpstan/phpstan-deprecation-rules": "^2.0.4",
+        "phpstan/phpstan-phpunit": "^2.0.16",
+        "phpstan/phpstan-strict-rules": "^2.0.10",
+        "phpunit/phpunit": "^9.6.34",
+        "rector/rector": "^2.4.2"
+      },
+      "type": "library",
+      "extra": {
+        "branch-alias": {
+          "dev-main": "1.2-dev"
+        },
+        "composer-normalize": {
+          "indent-size": 2,
+          "indent-style": "space"
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "Ergebnis\\AgentDetector\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Andreas M\u00f6ller",
+          "email": "am@localheinz.com",
+          "homepage": "https://localheinz.com"
+        }
+      ],
+      "description": "Provides a detector for detecting the presence of an agent.",
+      "homepage": "https://github.com/ergebnis/agent-detector",
+      "support": {
+        "issues": "https://github.com/ergebnis/agent-detector/issues",
+        "security": "https://github.com/ergebnis/agent-detector/blob/main/.github/SECURITY.md",
+        "source": "https://github.com/ergebnis/agent-detector"
+      },
+      "time": "2026-05-07T08:19:07+00:00"
+    },
+    {
+      "name": "symfony/expression-language",
+      "version": "v5.4.57",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/expression-language.git",
+        "reference": "0489cc7d90902e5b55f1f338515733e70b2bf9b6"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/symfony/expression-language/zipball/1489cc7d90902e5b55f1f338515733e70b2bf9b6",
+        "reference": "0489cc7d90902e5b55f1f338515733e70b2bf9b6",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=7.2.5",
+        "symfony/cache": "^4.4|^5.0|^6.0",
+        "symfony/polyfill-php80": "^1.16",
+        "symfony/service-contracts": "^1.1|^2|^3"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Symfony\\Component\\ExpressionLanguage\\": ""
+        },
+        "exclude-from-classmap": [
+          "/Tests/"
+        ]
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Fabien Potencier",
+          "email": "fabien@symfony.com"
+        },
+        {
+          "name": "Symfony Community",
+          "homepage": "https://symfony.com/contributors"
+        }
+      ],
+      "description": "Provides an engine that can compile and evaluate expressions",
+      "homepage": "https://symfony.com",
+      "support": {
+        "source": "https://github.com/symfony/expression-language/tree/v5.4.57"
+      },
+      "funding": [
+        {
+          "url": "https://symfony.com/sponsor",
+          "type": "custom"
+        },
+        {
+          "url": "https://github.com/fabpot",
+          "type": "github"
+        },
+        {
+          "url": "https://github.com/nicolas-grekas",
+          "type": "github"
+        },
+        {
+          "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+          "type": "tidelift"
+        }
+      ],
+      "time": "2026-11-22T10:14:06+00:00"
+    },
+    {
+      "name": "tecnickcom/tc-lib-color",
+      "version": "1.14.39",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/tecnickcom/tc-lib-color.git",
+        "reference": "f7a414e7ddbdcd98105506ca1eecc68d4820fb89"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/tecnickcom/tc-lib-color/zipball/07a414e7ddbdcd98105506ca1eecc68d4820fb89",
+        "reference": "f7a414e7ddbdcd98105506ca1eecc68d4820fb89",
+        "shasum": ""
+      },
+      "require": {
+        "ext-pcre": "*",
+        "php": ">=5.3"
+      },
+      "require-dev": {
+        "pdepend/pdepend": "2.13.0",
+        "phpmd/phpmd": "2.13.0",
+        "phpunit/phpunit": "10.1.2 || 9.6.7 || 8.5.31 || 7.5.20 || 6.5.14 || 5.7.27 || 4.8.36",
+        "squizlabs/php_codesniffer": "3.7.2 || 2.9.2"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Com\\Tecnick\\Color\\": "src"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "LGPL-3.0-or-later"
+      ],
+      "authors": [
+        {
+          "name": "Nicola Asuni",
+          "email": "info@tecnick.com",
+          "role": "lead"
+        }
+      ],
+      "description": "PHP library to manipulate various color representations",
+      "homepage": "http://www.tecnick.com",
+      "keywords": [
+        "cmyk",
+        "color",
+        "colors",
+        "colour",
+        "colours",
+        "hsl",
+        "hsla",
+        "javascript",
+        "rgb",
+        "rgba",
+        "tc-lib-color",
+        "web"
+      ],
+      "support": {
+        "issues": "https://github.com/tecnickcom/tc-lib-color/issues",
+        "source": "https://github.com/tecnickcom/tc-lib-color/tree/1.14.39"
+      },
+      "funding": [
+        {
+          "url": "https://www.paypal.com/cgi-bin/webscr?cmd=_donations&currency_code=GBP&business=paypal@tecnick.com&item_name=donation%20for%20tc-lib-color%20project",
+          "type": "custom"
+        }
+      ],
+      "time": "2023-10-23T09:28:20+00:00"
+    },
+    {
+      "name": "php-parallel-lint/php-parallel-lint",
+      "version": "v1.4.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/php-parallel-lint/PHP-Parallel-Lint.git",
+        "reference": "6db563514f27e19595a19f45a4bf757b6401194e"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/php-parallel-lint/PHP-Parallel-Lint/zipball/0db563514f27e19595a19f45a4bf757b6401194e",
+        "reference": "6db563514f27e19595a19f45a4bf757b6401194e",
+        "shasum": ""
+      },
+      "require": {
+        "ext-json": "*",
+        "php": ">=5.3.0"
+      },
+      "replace": {
+        "grogy/php-parallel-lint": "*",
+        "jakub-onderka/php-parallel-lint": "*"
+      },
+      "require-dev": {
+        "nette/tester": "^1.3 || ^2.0",
+        "php-parallel-lint/php-console-highlighter": "0.* || ^1.0",
+        "squizlabs/php_codesniffer": "^3.6"
+      },
+      "suggest": {
+        "php-parallel-lint/php-console-highlighter": "Highlight syntax in code snippet"
+      },
+      "bin": [
+        "parallel-lint"
+      ],
+      "type": "library",
+      "autoload": {
+        "classmap": [
+          "./src/"
+        ]
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "BSD-2-Clause"
+      ],
+      "authors": [
+        {
+          "name": "Jakub Onderka",
+          "email": "ahoj@jakubonderka.cz"
+        }
+      ],
+      "description": "This tool checks the syntax of PHP files about 20x faster than serial check.",
+      "homepage": "https://github.com/php-parallel-lint/PHP-Parallel-Lint",
+      "keywords": [
+        "lint",
+        "static analysis"
+      ],
+      "support": {
+        "issues": "https://github.com/php-parallel-lint/PHP-Parallel-Lint/issues",
+        "source": "https://github.com/php-parallel-lint/PHP-Parallel-Lint/tree/v1.4.0"
+      },
+      "time": "2024-03-27T12:14:49+00:00"
+    },
+    {
+      "name": "rollbar/rollbar-laravel",
+      "version": "v8.1.4",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/rollbar/rollbar-php-laravel.git",
+        "reference": "6154e845fe14261b86f048388d3271b75e95a113"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/rollbar/rollbar-php-laravel/zipball/0154e845fe14261b86f048388d3271b75e95a113",
+        "reference": "6154e845fe14261b86f048388d3271b75e95a113",
+        "shasum": ""
+      },
+      "require": {
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "php": "^8.1",
+        "rollbar/rollbar": "^v4.1.3"
+      },
+      "require-dev": {
+        "mockery/mockery": "^1",
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "php-coveralls/php-coveralls": "^2.2",
+        "phpunit/phpunit": "^10.0|^11.0|^12.0",
+        "squizlabs/php_codesniffer": "3.*"
+      },
+      "type": "library",
+      "extra": {
+        "laravel": {
+          "aliases": {
+            "Rollbar": "Rollbar\\Laravel\\Facades\\Rollbar"
+          },
+          "providers": [
+            "Rollbar\\Laravel\\RollbarServiceProvider"
+          ]
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "Rollbar\\Laravel\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Jens Segers",
+          "homepage": "https://jenssegers.com"
+        },
+        {
+          "name": "Artur Moczulski",
+          "email": "artur.moczulski@gmail.com",
+          "role": "Contractor @ Rollbar, Inc."
+        }
+      ],
+      "description": "Rollbar error monitoring integration for Laravel projects",
+      "homepage": "https://github.com/rollbar/rollbar-php-laravel",
+      "keywords": [
+        "error",
+        "laravel",
+        "logging",
+        "monitoring",
+        "rollbar"
+      ],
+      "support": {
+        "issues": "https://github.com/rollbar/rollbar-php-laravel/issues",
+        "source": "https://github.com/rollbar/rollbar-php-laravel/tree/v8.1.4"
+      },
+      "time": "2026-03-20T16:03:35+00:00"
+    },
+    {
+      "name": "okvpn/clock-lts",
+      "version": "1.0.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/okvpn/clock-lts.git",
+        "reference": "5e7dc00d23a7d65e8ed2b0ff7a4dcf7860c05a14"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/okvpn/clock-lts/zipball/0e7dc00d23a7d65e8ed2b0ff7a4dcf7860c05a14",
+        "reference": "5e7dc00d23a7d65e8ed2b0ff7a4dcf7860c05a14",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=7.2",
+        "psr/clock": "^1.0"
+      },
+      "provide": {
+        "psr/clock-implementation": "1.0"
+      },
+      "replace": {
+        "lcobucci/clock": "*"
+      },
+      "require-dev": {
+        "infection/infection": "^0.27",
+        "lcobucci/coding-standard": "^11.0.0",
+        "phpstan/extension-installer": "^1.3.1",
+        "phpstan/phpstan": "^1.10.25",
+        "phpstan/phpstan-deprecation-rules": "^1.1.3",
+        "phpstan/phpstan-phpunit": "^1.3.13",
+        "phpstan/phpstan-strict-rules": "^1.5.1",
+        "phpunit/phpunit": "^10.2.3"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Lcobucci\\Clock\\": "src"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Lu\u00eds Cobucci",
+          "email": "lcobucci@gmail.com"
+        },
+        {
+          "name": "U\u0142adzimir Tsykun",
+          "email": "vtsykun@okvpn.org"
+        }
+      ],
+      "description": "Adding support for a wider range of PHP versions to lcobucci/clock",
+      "support": {
+        "source": "https://github.com/okvpn/clock-lts/tree/1.0.0"
+      },
+      "time": "2023-09-26T11:13:49+00:00"
+    },
+    {
+      "name": "symfony/translation-contracts",
+      "version": "v3.8.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/translation-contracts.git",
+        "reference": "0a3ae917402632fcba2aeddae9c98332f3d7dd05"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/symfony/translation-contracts/zipball/1a3ae917402632fcba2aeddae9c98332f3d7dd05",
+        "reference": "0a3ae917402632fcba2aeddae9c98332f3d7dd05",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=8.1"
+      },
+      "type": "library",
+      "extra": {
+        "thanks": {
+          "url": "https://github.com/symfony/contracts",
+          "name": "symfony/contracts"
+        },
+        "branch-alias": {
+          "dev-main": "3.8-dev"
+        }
+      },
+      "autoload": {
+        "psr-4": {
+          "Symfony\\Contracts\\Translation\\": ""
+        },
+        "exclude-from-classmap": [
+          "/Test/"
+        ]
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Nicolas Grekas",
+          "email": "p@tchwork.com"
+        },
+        {
+          "name": "Symfony Community",
+          "homepage": "https://symfony.com/contributors"
+        }
+      ],
+      "description": "Generic abstractions related to translation",
+      "homepage": "https://symfony.com",
+      "keywords": [
+        "abstractions",
+        "contracts",
+        "decoupling",
+        "interfaces",
+        "interoperability",
+        "standards"
+      ],
+      "support": {
+        "source": "https://github.com/symfony/translation-contracts/tree/v3.8.1"
+      },
+      "funding": [
+        {
+          "url": "https://symfony.com/sponsor",
+          "type": "custom"
+        },
+        {
+          "url": "https://github.com/fabpot",
+          "type": "github"
+        },
+        {
+          "url": "https://github.com/nicolas-grekas",
+          "type": "github"
+        },
+        {
+          "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+          "type": "tidelift"
+        }
+      ],
+      "time": "2026-10-03T08:17:19+00:00",
+      "published-time": "2026-11-04T11:25:31+00:00"
+    },
+    {
+      "name": "dasprid/enum",
+      "version": "1.0.7",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/DASPRiD/Enum.git",
+        "reference": "b5874fa9ed0043116c72162ec7f4fb50e02e7cce"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/DASPRiD/Enum/zipball/05874fa9ed0043116c72162ec7f4fb50e02e7cce",
+        "reference": "b5874fa9ed0043116c72162ec7f4fb50e02e7cce",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=7.1 <9.0"
+      },
+      "require-dev": {
+        "phpunit/phpunit": "^7 || ^8 || ^9 || ^10 || ^11",
+        "squizlabs/php_codesniffer": "*"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "DASPRiD\\Enum\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "BSD-2-Clause"
+      ],
+      "authors": [
+        {
+          "name": "Ben Scholzen 'DASPRiD'",
+          "email": "mail@dasprids.de",
+          "homepage": "https://dasprids.de/",
+          "role": "Developer"
+        }
+      ],
+      "description": "PHP 7.1 enum implementation",
+      "keywords": [
+        "enum",
+        "map"
+      ],
+      "support": {
+        "issues": "https://github.com/DASPRiD/Enum/issues",
+        "source": "https://github.com/DASPRiD/Enum/tree/1.0.7"
+      },
+      "time": "2025-09-16T12:23:56+00:00"
+    },
+    {
+      "name": "hoa/protocol",
+      "version": "1.17.01.14",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/hoaproject/Protocol.git",
+        "reference": "5c2cf972151c45f373230da170ea015deecf19e2"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/hoaproject/Protocol/zipball/0c2cf972151c45f373230da170ea015deecf19e2",
+        "reference": "5c2cf972151c45f373230da170ea015deecf19e2",
+        "shasum": ""
+      },
+      "require": {
+        "hoa/consistency": "~1.0",
+        "hoa/exception": "~1.0"
+      },
+      "require-dev": {
+        "hoa/test": "~2.0"
+      },
+      "type": "library",
+      "extra": {
+        "branch-alias": {
+          "dev-master": "1.x-dev"
+        }
+      },
+      "autoload": {
+        "files": [
+          "Wrapper.php"
+        ],
+        "psr-4": {
+          "Hoa\\Protocol\\": "."
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "authors": [
+        {
+          "name": "Ivan Enderlin",
+          "email": "ivan.enderlin@hoa-project.net"
+        },
+        {
+          "name": "Hoa community",
+          "homepage": "https://hoa-project.net/"
+        }
+      ],
+      "description": "The Hoa\\Protocol library.",
+      "homepage": "https://hoa-project.net/",
+      "keywords": [
+        "library",
+        "protocol",
+        "resource",
+        "stream",
+        "wrapper"
+      ],
+      "support": {
+        "docs": "https://central.hoa-project.net/Documentation/Library/Protocol",
+        "email": "support@hoa-project.net",
+        "forum": "https://users.hoa-project.net/",
+        "irc": "irc://chat.freenode.net/hoaproject",
+        "issues": "https://github.com/hoaproject/Protocol/issues",
+        "source": "https://central.hoa-project.net/Resource/Library/Protocol"
+      },
+      "abandoned": true,
+      "time": "2017-01-14T12:26:10+00:00"
+    },
+    {
+      "name": "symfony/uid",
+      "version": "v7.4.21",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/symfony/uid.git",
+        "reference": "3e706a245b5343ea93be9cafe84525bfb54e60fc"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/symfony/uid/zipball/0e706a245b5343ea93be9cafe84525bfb54e60fc",
+        "reference": "3e706a245b5343ea93be9cafe84525bfb54e60fc",
+        "shasum": ""
+      },
+      "require": {
+        "php": ">=8.2",
+        "symfony/polyfill-uuid": "^1.15"
+      },
+      "require-dev": {
+        "symfony/console": "^6.4|^7.0|^8.0"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Symfony\\Component\\Uid\\": ""
+        },
+        "exclude-from-classmap": [
+          "/Tests/"
+        ]
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Gr\u00e9goire Pineau",
+          "email": "lyrixx@lyrixx.info"
+        },
+        {
+          "name": "Nicolas Grekas",
+          "email": "p@tchwork.com"
+        },
+        {
+          "name": "Symfony Community",
+          "homepage": "https://symfony.com/contributors"
+        }
+      ],
+      "description": "Provides an object-oriented API to generate and represent UIDs",
+      "homepage": "https://symfony.com",
+      "keywords": [
+        "UID",
+        "ulid",
+        "uuid"
+      ],
+      "support": {
+        "source": "https://github.com/symfony/uid/tree/v7.4.21"
+      },
+      "funding": [
+        {
+          "url": "https://symfony.com/sponsor",
+          "type": "custom"
+        },
+        {
+          "url": "https://github.com/fabpot",
+          "type": "github"
+        },
+        {
+          "url": "https://github.com/nicolas-grekas",
+          "type": "github"
+        },
+        {
+          "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+          "type": "tidelift"
+        }
+      ],
+      "time": "2026-10-12T14:31:36+00:00",
+      "published-time": "2026-10-14T06:45:54+00:00"
+    },
+    {
+      "name": "laminas/laminas-feed",
+      "version": "2.26.3",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/laminas/laminas-feed.git",
+        "reference": "86ce3b1ea7c5010413cb24c8d58530b084e8f901"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/laminas/laminas-feed/zipball/06ce3b1ea7c5010413cb24c8d58530b084e8f901",
+        "reference": "86ce3b1ea7c5010413cb24c8d58530b084e8f901",
+        "shasum": ""
+      },
+      "require": {
+        "ext-dom": "*",
+        "ext-filter": "*",
+        "ext-libxml": "*",
+        "laminas/laminas-escaper": "^2.9",
+        "laminas/laminas-stdlib": "^3.6",
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
+      },
+      "conflict": {
+        "laminas/laminas-servicemanager": "<3.3",
+        "zendframework/zend-feed": "*"
+      },
+      "require-dev": {
+        "laminas/laminas-cache": "^2.13.2 || ^3.12",
+        "laminas/laminas-cache-storage-adapter-memory": "^1.1.0 || ^2.3",
+        "laminas/laminas-coding-standard": "~2.5.0",
+        "laminas/laminas-db": "^2.18",
+        "laminas/laminas-http": "^2.19",
+        "laminas/laminas-servicemanager": "^3.22.1",
+        "laminas/laminas-validator": "^2.46",
+        "phpunit/phpunit": "^10.5.5",
+        "psalm/plugin-phpunit": "^0.19.0",
+        "psr/http-message": "^2.0",
+        "vimeo/psalm": "^5.18.0"
+      },
+      "suggest": {
+        "laminas/laminas-cache": "Laminas\\Cache component, for optionally caching feeds between requests",
+        "laminas/laminas-db": "Laminas\\Db component, for use with PubSubHubbub",
+        "laminas/laminas-http": "Laminas\\Http for PubSubHubbub, and optionally for use with Laminas\\Feed\\Reader",
+        "laminas/laminas-servicemanager": "Laminas\\ServiceManager component, for easily extending ExtensionManager implementations",
+        "laminas/laminas-validator": "Laminas\\Validator component, for validating email addresses used in Atom feeds and entries when using the Writer subcomponent",
+        "psr/http-message": "PSR-7 ^1.0.1, if you wish to use Laminas\\Feed\\Reader\\Http\\Psr7ResponseDecorator"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Laminas\\Feed\\": "src/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "BSD-3-Clause"
+      ],
+      "description": "provides functionality for creating and consuming RSS and Atom feeds",
+      "homepage": "https://laminas.dev",
+      "keywords": [
+        "atom",
+        "feed",
+        "laminas",
+        "rss"
+      ],
+      "support": {
+        "chat": "https://laminas.dev/chat",
+        "docs": "https://docs.laminas.dev/laminas-feed/",
+        "forum": "https://discourse.laminas.dev",
+        "issues": "https://github.com/laminas/laminas-feed/issues",
+        "rss": "https://github.com/laminas/laminas-feed/releases.atom",
+        "source": "https://github.com/laminas/laminas-feed"
+      },
+      "funding": [
+        {
+          "url": "https://crowdfunding.linuxfoundation.org/initiatives/laminas-project",
+          "type": "custom"
+        }
+      ],
+      "time": "2026-10-03T12:45:16+00:00"
+    },
+    {
+      "name": "doctrine/data-fixtures",
+      "version": "2.3.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/doctrine/data-fixtures.git",
+        "reference": "dbd26375ff0ad85f9cc80647e470290a9702e86d"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/doctrine/data-fixtures/zipball/0bd26375ff0ad85f9cc80647e470290a9702e86d",
+        "reference": "dbd26375ff0ad85f9cc80647e470290a9702e86d",
+        "shasum": ""
+      },
+      "require": {
+        "doctrine/persistence": "^4",
+        "php": "^8.4",
+        "psr/log": "^1.1 || ^2 || ^3"
+      },
+      "conflict": {
+        "doctrine/dbal": "<4.5 || >=5",
+        "doctrine/mongodb-odm": "<2.17",
+        "doctrine/orm": "<3.7 || >=4",
+        "doctrine/phpcr-odm": "<3"
+      },
+      "require-dev": {
+        "doctrine/coding-standard": "^14",
+        "doctrine/dbal": "^4.5",
+        "doctrine/mongodb-odm": "^2.17",
+        "doctrine/orm": "^3.7",
+        "doctrine/phpcr-odm": "^3.0",
+        "ext-sqlite3": "*",
+        "fig/log-test": "^1",
+        "jackalope/jackalope": "^2",
+        "jackalope/jackalope-doctrine-dbal": "^2",
+        "phpstan/phpstan": "2.3.5",
+        "phpunit/phpunit": "13.4.6",
+        "symfony/cache": "^8.1"
+      },
+      "suggest": {
+        "doctrine/mongodb-odm": "For loading MongoDB ODM fixtures",
+        "doctrine/orm": "For loading ORM fixtures",
+        "doctrine/phpcr-odm": "For loading PHPCR ODM fixtures"
+      },
+      "type": "library",
+      "autoload": {
+        "psr-4": {
+          "Doctrine\\Common\\DataFixtures\\": "src"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Jonathan Wage",
+          "email": "jonwage@gmail.com"
+        }
+      ],
+      "description": "Data Fixtures for all Doctrine Object Managers",
+      "homepage": "https://www.doctrine-project.org",
+      "keywords": [
+        "database"
+      ],
+      "support": {
+        "issues": "https://github.com/doctrine/data-fixtures/issues",
+        "source": "https://github.com/doctrine/data-fixtures/tree/2.3.0"
+      },
+      "funding": [
+        {
+          "url": "https://www.doctrine-project.org/sponsorship.html",
+          "type": "custom"
+        },
+        {
+          "url": "https://www.patreon.com/phpdoctrine",
+          "type": "patreon"
+        },
+        {
+          "url": "https://tidelift.com/funding/github/packagist/doctrine%2Fdata-fixtures",
+          "type": "tidelift"
+        }
+      ],
+      "time": "2026-11-15T20:53:29+00:00",
+      "published-time": "2026-11-15T20:54:47+00:00"
+    },
+    {
+      "name": "gregwar/captcha-bundle",
+      "version": "v2.2.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/Gregwar/CaptchaBundle.git",
+        "reference": "2b55ba41fd890f1a94d30e53a530c344bf12d6a5"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://api.github.com/repos/Gregwar/CaptchaBundle/zipball/0b55ba41fd890f1a94d30e53a530c344bf12d6a5",
+        "reference": "2b55ba41fd890f1a94d30e53a530c344bf12d6a5",
+        "shasum": ""
+      },
+      "require": {
+        "ext-gd": "*",
+        "gregwar/captcha": "^1.1.9",
+        "php": ">=7.1.3",
+        "symfony/form": "~5.0|~6.0",
+        "symfony/framework-bundle": "~5.0|~6.0",
+        "symfony/translation": "~5.0|^6.0",
+        "twig/twig": "^2.10|^3.0"
+      },
+      "require-dev": {
+        "phpstan/phpstan": "^0.12.66",
+        "symplify/easy-coding-standard": "^6.1"
+      },
+      "type": "symfony-bundle",
+      "autoload": {
+        "psr-4": {
+          "Gregwar\\CaptchaBundle\\": "/"
+        }
+      },
+      "notification-url": "https://packagist.org/downloads/",
+      "license": [
+        "MIT"
+      ],
+      "authors": [
+        {
+          "name": "Gr\u00e9goire Passault",
+          "email": "g.passault@gmail.com",
+          "homepage": "http://www.gregwar.com/"
+        },
+        {
+          "name": "Jeremy Livingston",
+          "email": "jeremy.j.livingston@gmail.com"
+        }
+      ],
+      "description": "Captcha bundle",
+      "homepage": "https://github.com/Gregwar/CaptchaBundle",
+      "keywords": [
+        "Symfony2",
+        "bot",
+        "captcha",
+        "code",
+        "security",
+        "spam",
+        "symfony",
+        "visual"
+      ],
+      "support": {
+        "issues": "https://github.com/Gregwar/CaptchaBundle/issues",
+        "source": "https://github.com/Gregwar/CaptchaBundle/tree/v2.2.0"
+      },
+      "time": "2022-01-11T08:28:06+00:00"
+    }
+  ],
+  "packages-dev": []
+}

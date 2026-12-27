@@ -1,0 +1,34 @@
+area,input,expected,evidence
+Input,Single exact version,No lock observation,manual
+Input,Valid lock + manifest,Direct vs not directly named,manual
+Input,"Invalid JSON, missing packages, wrong field types",Reject invalid input,manual
+Input,"Private marker, invalid name, unsupported range",Skip with precise reason,regression
+Input,"Deselect one package, include/exclude dev",Selected rows only in online target set,manual
+Input,Single lookup outside supported version forms,Explain unsupported input,manual
+Collection,"404,403,429,timeout","Separate missing or inaccessible, denied, rate limited and timed out",manual
+Collection,Registry succeeds and GitHub times out,Show available evidence and gap,offline replay
+Collection,Same URL with an ETag then 304,Revalidated with original fetch time,manual
+Normalisation,SSH vs HTTPS and uppercase hash,Equivalent,offline replay
+Normalisation,Annotated tag,Resolve underlying commit first,manual
+Normalisation,Unsupported mirror URL,Target comparison unknown,manual
+Reference,Only GitHub release observation differs,"Conflict, cause unknown",offline replay
+Reference,All three changed together,Agreement despite change,offline replay
+Reference,dev-main points to B after A,Branch difference only,manual
+Reference,Alternative fork named in manifest,"Different source, context, approval unknown",Grav manual
+Reference,Different repo but same SHA,Identify source or download difference,offline replay
+Distribution,Different archive selector,Show archive discrepancy,offline replay
+Distribution,Only dist.reference changed,Show distribution reference discrepancy,offline replay
+Distribution,Nonempty shasum mismatch,Different metadata only,regression
+Distribution,"Missing source, dist exists","Use available distribution data, report gaps",manual PHPStan
+Distribution,File with and without trusted digest,"Calculate only, match, mismatch separately",manual
+Distribution,Same version ZIP and PHAR,Keep checks separate,manual
+Provenance,Known bundle and authentic file,Verify under stated expectations,file-tests.csv
+Provenance,"Modified bytes, wrong repo, wrong commit",Failed for corresponding condition,file-tests.csv
+Provenance,"No supplied bundle, no search",Unavailable,file-tests.csv
+Provenance,No match vs lookup failure vs unsupported evidence,Three separate explanations,manual
+Provenance,Found bundle but tag lookup failed,Found; source unresolved,regression
+Report,Historical report and new export,Compare values and scope across formats,manual
+Report,Review count with two differences in one dependency,One package in review,manual
+Report,Two simultaneous saved file checks,Retain both checks,regression
+Usability,Manual vs tool task,"Time, field accuracy, ungrounded conclusions",planned
+Performance,Cold vs warm repeated,"Latency, request counts, 304s, bytes",planned

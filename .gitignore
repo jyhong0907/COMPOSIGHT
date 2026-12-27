@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+*.db
+server-url.txt
+.venv/
+venv/
+.composight-env/
