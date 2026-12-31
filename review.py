@@ -1,5 +1,6 @@
 """Classify investigation observations and produce shared report summaries."""
 from itertools import combinations
+from records import COMMIT, compare, findings as record_findings
 
 class ResultClassifier:
     """Keep reference decisions, file labels and coverage interpretation together."""
@@ -97,6 +98,17 @@ class ResultClassifier:
             summary="Verification failed"
         elif digest=="Digest match" and status=="Unavailable" and not retrieval and not proof.get("bundle"):
             summary="Hash matches supplied reference"
+        discovery=proof.get("checksum_discovery",{})
+        if proof.get("parent_only"):
+            summary="Calculated only"
+        if discovery.get("status")=="Conflicting references":
+            summary="Conflicting references"
+        elif discovery.get("status")=="Lookup incomplete" and not retrieval and not proof.get("bundle"):
+            summary="Checksum search incomplete"
+        elif proof.get("expected_source") and summary=="Hash matches supplied reference":
+            summary="Digest match"
+        elif discovery and summary=="Hash calculated; no reference supplied":
+            summary="Calculated only"
         return dict(signature=signature,provenance=provenance,summary=summary,
             digest="Not calculated" if not proof.get("digest") else "Calculated only" if digest=="Observed only" else digest)
 
@@ -104,7 +116,7 @@ class ResultClassifier:
     def summarize(report):
         # Recompute from recorded observations, including older reports and updated artifacts.
         coverage = dict(packages=len(report["items"]), review=0, source_compared=0,
-                        download_compared=0, artifact_supplied=0)
+                        download_compared=0, artifact_supplied=0, digest_compared=0, provenance_verified=0, files_checked=0, files_review=0, incomplete=0)
         for item in report["items"]:
             checks = item.get("checks", {})
             lock = item.get("lock_record", {})
@@ -113,19 +125,38 @@ class ResultClassifier:
 
             # Bind each comparison to the submitted and registry values it used.
             def add(label, status, left, right):
-                findings.append(dict(check=label, status=status, left=left, right=right))
+                rule=("R1" if "source.url" in label else "R4" if "dist.url" in label or "archive repository" in label
+                      else "R5" if "archive commit" in label or "URL resolved" in label and "source.reference" in label else "R6")
+                absent=[name for name,value in zip(label.split(" / "),(left,right)) if not value]
+                reason=("Missing "+", ".join(absent) if absent else
+                        "Repository or address format could not be compared." if status not in ("Match","Different") else
+                        "Compared GitHub repository IDs." if rule=="R1" and lid is not None and rid is not None else
+                        "Compared normalized repository names." if rule=="R1" else
+                        "Compared repository, archive format and revision selector." if "dist.url" in label else
+                        "Compared source and archive repositories." if rule=="R4" else "Compared recorded values.")
+                findings.append(dict(rule=rule,check=label,status=status,left=left,right=right,reason=reason))
+
 
             raw = lock.get("raw", {})
             public = registry.get("raw", {})
             # Refresh optional checksum comparison for both new and historical reports.
-            from records import findings as record_findings
             checks.update(record_findings(lock,registry))
             # Different URL spellings/renamed slugs can identify the same repository.
             lock_obs=next((e for e in item.get("evidence",[]) if e["source"]=="Lockfile"),{})
             registry_obs=next((e for e in item.get("evidence",[]) if e["source"]=="Packagist"),{})
             lid,rid=lock_obs.get("repository_id"),registry_obs.get("repository_id")
+            # A dist-only observation cannot confirm an absent source URL.
+            if not lock.get("source_repository") or lock_obs.get("reference_field")=="dist.reference":
+                lid=None
+            if not registry.get("source_repository") or registry_obs.get("reference_field")=="dist.reference":
+                rid=None
             if lid is not None and rid is not None:
                 checks["source_repository"]="Match" if lid==rid else "Different"
+            a,b=lock.get("download",{}),registry.get("download",{})
+            if lid is not None and a.get("repository_id") is not None:
+                checks["lock_download_repository"]=compare(lid,a["repository_id"])
+            if a.get("repository_id") is not None and b.get("repository_id") is not None:
+                checks["distribution_target"]=compare(*[tuple(d.get(k) for k in ("repository_id","archive","kind","selector")) for d in (a,b)])
             for key, label, left, right in (
                 ("source_repository","Lock source.url / Packagist source.url",raw.get("source",{}).get("url"), public.get("source",{}).get("url")),
                 ("distribution_target","Lock dist.url / Packagist dist.url",raw.get("dist",{}).get("url"), public.get("dist",{}).get("url")),
@@ -137,12 +168,46 @@ class ResultClassifier:
                     raw.get("dist",{}).get("shasum"),public.get("dist",{}).get("shasum"))
 
             # Include lock source vs archive selector even if all registry references match.
-            download = lock.get("download",{})
-            source_ref = raw.get("source",{}).get("reference")
-            if download.get("kind")=="commit" and isinstance(source_ref,str) and len(source_ref)==40:
-                add("Lock source.reference / archive commit",
-                    "Match" if source_ref.lower()==download["selector"] else "Different",source_ref,download["selector"])
+            if not lock and item.get("group")=="Single":
+                findings.clear()
+            # Compare distribution revisions only within a confirmed repository context.
+            for label,rec in (("Lock",lock),("Packagist",registry)):
+                if label=="Lock" and not lock and item.get("group")=="Single":
+                    continue
+                d=rec.get("download",{})
+                if label=="Packagist":
+                    comparison=compare(rid,d["repository_id"]) if rid is not None and d.get("repository_id") is not None else compare(rec.get("source_repository"),d.get("repository"))
+                    add("Packagist source repository / archive repository",comparison,rec.get("source_repository"),d.get("repository"))
+                resolution=d.get("resolution",{})
+                revision=resolution.get("commit") or (d.get("selector") if d.get("kind")=="commit" else None)
+                fields=rec.get("raw",{})
+                src=fields.get("source",{})
+                dist=fields.get("dist",{})
+                same=bool(d.get("repository") and d.get("repository")==rec.get("source_repository"))
+                source_id=lid if label=="Lock" else rid
+                if d.get("repository_id") is not None and source_id is not None:
+                    same=d["repository_id"]==source_id
+                for field,value in (("source.reference",src.get("reference")),("dist.reference",dist.get("reference"))):
+                    # dist.reference belongs to the download even on distribution-only packages.
+                    comparable=same or (field=="dist.reference" and not rec.get("source_repository") and d.get("repository"))
+                    status=compare(revision,value) if comparable and isinstance(value,str) and COMMIT.fullmatch(value) else "Unable to compare"
+                    add(label+" URL resolved commit / "+field,status,revision,value)
+                    if not comparable and rec.get("source_repository") and d.get("repository"):
+                        reason="Repository identities differ. No cross-repository commit comparison."
+                    elif not value:
+                        reason=f"{label} {field} is missing."
+                    elif status=="Unable to compare":
+                        reason=resolution.get("reason") or d.get("reason") or "A supported repository and full commit IDs are required."
+                    else:
+                        reason="Compared the archive selector with "+label+" "+field+"."
+                    findings[-1]["reason"]=reason
+                    findings[-1]["resolution"]=resolution
+                if same and isinstance(src.get("reference"),str) and COMMIT.fullmatch(src["reference"]) and isinstance(dist.get("reference"),str) and COMMIT.fullmatch(dist["reference"]):
+                    add(label+" source.reference / dist.reference",compare(src["reference"],dist["reference"]),src["reference"],dist["reference"])
 
+            for pair in item.get("pairs",[]):
+                pair["rule"]=("R7" if pair["outcome"]=="Unable to compare" else "R1" if pair["outcome"]=="Different repository"
+                              else "R3" if item.get("version_kind")=="branch" else "R2")
             # Separate an unsuccessful lookup from a completed lookup with no record.
             evidence_states = []
             for obs in item.get("evidence",[]):
@@ -159,41 +224,81 @@ class ResultClassifier:
                 evidence_states.append(state)
 
             # Keep missing checks visible when only some comparisons could be performed.
-            statuses = [row["status"] for row in findings[1:]]
-            distribution = "Different" if "Different" in statuses else "Match" if all(s=="Match" for s in statuses) else "Partial" if "Match" in statuses else "Unavailable"
+            downloads=[row for row in findings if row["rule"]!="R1"]
+            statuses = [row["status"] for row in downloads]
+            distribution = "Different" if "Different" in statuses else "Match" if statuses and all(s=="Match" for s in statuses) else "Partial" if "Match" in statuses else "Unavailable"
             source = item["references"]
             # Explain coverage even when two matching records mask a missing third.
             observations = item.get("evidence",[])
-            commits = [e["commit"] for e in observations if e.get("commit")]
-            gaps = [e["source"]+" · "+e.get("reason","") for e in observations if not e.get("commit")]
+            gaps = [e["source"]+" · "+(e.get("reason") or "Full commit unavailable") for e in observations if not e.get("commit")]
             gaps.extend(e["source"]+" · repository identity lookup: "+e["repository_identity_reason"]
                         for e in observations if e.get("repository_identity_reason"))
+            agreement=list(dict.fromkeys(e["source"] for e in observations if e.get("commit")))
+            scope=" and ".join(agreement)+" agree on the commit" if source=="Match" else item.get("explanation","")
             if source=="Match" and gaps:
-                missing = ", ".join(dict.fromkeys(e["source"] for e in observations if not e.get("commit")))
-                source=f"{len(commits)} agree · {missing} incomplete"
+                source="Partial match"
+                scope+=". "+". ".join(gaps)
             if source=="Skipped":
                 gaps.append(item["explanation"])
-            if distribution in ("Partial","Unavailable") and source!="Skipped":
-                gaps.extend(f["check"]+" · missing value or unsupported address" for f in findings[1:] if f["status"] not in ("Match","Different"))
-            if checks.get("source_repository")=="Different" and source!="Conflict":
+                distribution="Skipped"
+            if source!="Skipped":
+                gaps.extend(f["check"]+" - "+f["reason"] for f in findings if f["status"] not in ("Match","Different"))
+            if checks.get("source_repository")=="Different" and source not in ("Conflict","Skipped"):
                 source = "Different repository"
-            proof = item["proof"]
-            # Apply the same wording to the latest check, saved file checks and exported reports.
-            for saved in [proof,*item.get("previous_proofs",[])]:
-                saved["display"]=file_labels(saved)
-            artifact = proof["display"]["summary"]
+                if item["references"]=="Match":
+                    scope+=". The recorded source repositories differ."
 
-            # Count each package once for review, irrespective of how many findings it has.
-            previous = item.get("previous_proofs",[])
-            review = (source in ("Conflict","Different repository","Branch differs") or distribution=="Different"
-                      or artifact in ("Verification failed","Check incomplete")
-                      or any(s in ("Lookup failed","Record not found") for s in evidence_states))
-            item["review"] = dict(source=source, download=distribution, artifact=artifact,
-                                  needs_review=review, findings=findings, gaps=gaps)
-            coverage["review"] += int(review)
-            coverage["source_compared"] += int(any(p["outcome"] in ("Match","Conflict","Branch differs") for p in item["pairs"]) or checks.get("source_repository") in ("Different","Match"))
-            coverage["download_compared"] += int(any(s in ("Different","Match") for s in statuses))
-            coverage["artifact_supplied"] += int(any(p.get("digest") for p in [proof,*previous]))
+            proof = item["proof"]
+            # Checks are individual observations. Count distinct file bytes once per package.
+            saved=[proof,*reversed(item.get("previous_proofs",[]))]
+            files=set()
+            attention=set()
+            failures=[]
+            incomplete_checks=[]
+            for index,check in enumerate(saved):
+                check["display"]=file_labels(check)
+                digest=check.get("digest")
+                if digest:
+                    files.add(digest)
+                discovery=check.get("checksum_discovery",{})
+                failed=(check.get("status")=="Failed" or check.get("digest_status")=="Digest mismatch"
+                        or discovery.get("status")=="Conflicting references")
+                incomplete=(check.get("status")=="Indeterminate" or discovery.get("status")=="Lookup incomplete"
+                            or discovery.get("partial") or check.get("retrieval_status") in
+                            ("Lookup failed","Lookup inconclusive","Attestation lookup failed","Unsupported","Search location needed")
+                            or (check.get("retrieval_status")=="Attestation found" or check.get("bundle")) and check.get("status")=="Unavailable")
+                if failed:
+                    failures.append(index)
+                if incomplete:
+                    incomplete_checks.append(index)
+                check["needs_review"]=bool(failed or incomplete)
+                if digest and check["needs_review"]:
+                    attention.add(digest)
+            first_review=next(iter(failures+incomplete_checks),0)
+            artifact=saved[first_review]["display"]["summary"]
+            if len(files)>1 or len(saved)>1 and files:
+                artifact=f"{len(files)} file{'s' if len(files)!=1 else ''} checked, {len(attention)} to review"
+                if any(not c.get("digest") and c["needs_review"] for c in saved):
+                    artifact+=" + failed retrieval"
+            flags=source in ("Conflict","Different repository","Branch differs") or distribution=="Different" or bool(failures)
+            required=[c for c in saved if c.get("batch")] or [proof]
+            incomplete=bool(gaps or incomplete_checks or source in ("Skipped","Unable to compare") or
+                            report.get("check_files") and any(c.get("status") not in ("Verified","Failed") for c in required))
+            review=bool(flags or incomplete_checks or any(s in ("Lookup failed","Record not found") for s in evidence_states)
+                        or any(e.get("repository_identity_reason") for e in observations))
+            item["review"]=dict(source=source,scope=scope,download=distribution,artifact=artifact,
+                    needs_review=review,findings=findings,gaps=list(dict.fromkeys(gaps)),incomplete=incomplete,
+                    files_checked=len(files),files_review=len(attention),first_review=first_review,
+                    file_failures=failures,file_incomplete=incomplete_checks,flagged=flags)
+            coverage["review"]+=int(review)
+            coverage["incomplete"]+=int(incomplete)
+            coverage["source_compared"]+=int(any(p["outcome"] in ("Match","Conflict","Branch differs") for p in item["pairs"]))
+            coverage["download_compared"]+=int(source!="Skipped" and any(s in ("Different","Match") for s in statuses))
+            coverage["artifact_supplied"]+=int(bool(files))
+            coverage["digest_compared"]+=int(any(c.get("digest") and c.get("expected") and c.get("digest_status") in ("Digest match","Digest mismatch") for c in saved))
+            coverage["provenance_verified"]+=int(any(c.get("status")=="Verified" for c in saved))
+            coverage["files_checked"]+=len(files)
+            coverage["files_review"]+=len(attention)
         report["coverage"] = coverage
         return report
 

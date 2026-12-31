@@ -22,7 +22,7 @@ NAME = re.compile(r"[a-z0-9]+(?:[_.-]+[a-z0-9]+)*/[a-z0-9]+(?:[_.-]+[a-z0-9]+)*"
 # Recognise exact Composer release labels, including short stability suffixes and build metadata.
 VERSION = re.compile(r"v?\d+(?:\.\d+){1,3}(?:-?(?:alpha|beta|rc|patch|pl|a|b|p)\.?\d*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?", re.I)
 SHA = re.compile(r"[a-fA-F0-9]{40}")
-RULE = "1.1"
+RULE = "1.3"
 MAX_BYTES = 5 * 1024**2
 
 def now():
@@ -151,7 +151,7 @@ class InputParser:
             if manifest:
                 context = "No matching explicit GitHub VCS entry found in composer.json."
                 if repo and repo in declared:
-                    context = f"composer.json {declared[repo]} lists github.com/{repo}. Team approval is unknown."
+                    context = f"The project configuration (composer.json) explicitly lists github.com/{repo} as a dependency source. This provides configuration context for the repository selection; it does not establish approval or code safety."
                 elif not repo:
                     context = "Source repository unavailable or unsupported for configuration comparison."
             dist = e.get("dist")
@@ -305,6 +305,46 @@ class GitHubCollector(Collector):
         # Delegate requests so all repository candidates share rate-limit state.
         self._transport=transport
 
+    async def resolve_download(self, download):
+        from urllib.parse import quote
+        repo,selector=download["repository"],download["selector"]
+        kind=download["kind"]
+        base=f"https://api.github.com/repos/{repo}/"
+        if kind=="commit":
+            return dict(commit=selector,url="",checked=now(),basis="Full commit in URL; existence not queried.")
+        # Exact selector: no package-version aliases are substituted here.
+        routes=(["git/ref/tags/"] if kind=="tag" else ["git/ref/heads/"] if kind=="branch" else ["git/ref/tags/","git/ref/heads/"])
+        matches=[]
+        for route in routes:
+            url=base+route+quote(selector,safe="/")
+            try:
+                data,info=await self.get(url)
+            except SourceError as exc:
+                if str(exc)=="Record not found.":
+                    continue
+                raise
+            obj=data["object"]
+            chain=[]
+            for _ in range(6):
+                if not SHA.fullmatch(obj["sha"]):
+                    raise SourceError("Invalid Git object identifier.")
+                if obj["type"]=="commit":
+                    matches.append(dict(commit=obj["sha"].lower(),url=url,checked=info.get("checked",now()),chain=chain,basis="Exact distribution selector resolved through GitHub."))
+                    break
+                if obj["type"]!="tag":
+                    raise SourceError("Selector does not resolve to a commit.")
+                tag_url=base+"git/tags/"+obj["sha"]
+                data,tag_info=await self.get(tag_url)
+                chain.append(dict(url=tag_url,**tag_info))
+                obj=data["object"]
+            else:
+                raise SourceError("Tag resolution depth exceeded.")
+        if len(matches)>1:
+            raise SourceError("Ambiguous selector: both a tag and branch exist.")
+        if not matches:
+            raise SourceError("Distribution selector not found.")
+        return matches[0]
+
     async def collect(self, repo, release):
         # Query a development branch directly; its current head can differ from the lock.
         branch = branch_name(release)
@@ -398,6 +438,29 @@ class VerificationEngine:
                     repository_identity_checked=info.get("checked",now()),canonical_repository=data.get("full_name",""))
             elif slug in identity_errors:
                 obs["repository_identity_reason"]=identity_errors[slug]
+        distribution_records=[t.lock_record,registry_observation.get("record",{})]
+        resolved={}
+        for rec in distribution_records:
+            download=rec.get("download",{})
+            if not download.get("repository"):
+                continue
+            key=(download["repository"],download["kind"],download["selector"])
+            if key not in resolved:
+                try:
+                    if sample and download["kind"]!="commit":
+                        raise SourceError("Saved sample: selector lookup not performed.")
+                    resolved[key]=await GitHubCollector(collector).resolve_download(download)
+                except (SourceError,KeyError,TypeError,AttributeError) as exc:
+                    resolved[key]=dict(reason=str(exc),checked=now())
+            download["resolution"]=resolved[key]
+            download["repository_id"]=identities.get(download["repository"],({},))[0].get("id")
+        for obs in evidence:
+            if obs.get("repository_id") is not None:
+                obs["repository_identity_basis"]="GitHub repository ID"
+            elif obs.get("repository_identity_reason"):
+                obs["repository_identity_basis"]="Repository ID lookup failed; recorded name used where comparable."
+            else:
+                obs["repository_identity_basis"]="Normalized repository name; no additional ID request needed."
         result = self.classifier.classify(t,evidence)
         # Only compare public relationships for distinct sources allowed by this scan.
         if not sample and repo and t.repo and repo != t.repo:
@@ -432,6 +495,18 @@ class VerificationEngine:
         # Bind every outcome to the locally submitted bytes and the caller's expectations.
         proof.update(filename=filename,artifact_type=filename.rpartition(".")[2].lower() if "." in filename else "unknown",
                      size=file_size if file_size is not None else len(data),expected_repository=build_repo,expected_commit=build_commit)
+        steps=proof["steps"]={}
+        def step(key,label,expected):
+            steps[key]=dict(label=label,status="Not evaluated",expected=expected,observed="")
+        def mark(key,passed,observed):
+            steps[key].update(status="Verified" if passed else "Failed",observed=observed)
+        step("signature","Signature and signer policy","Exact identity and issuer" if identity else "GitHub Actions for "+build_repo if build_repo else "")
+        step("subject","Signed SHA-256",digest)
+        step("profile","Build statement","in-toto v1 / SLSA v1 / GitHub Actions workflow v1")
+        step("repository","Source repository",build_repo)
+        step("commit","Source commit",build_commit)
+        if expected:
+            proof["expected_source"]="User input"
         if not raw:
             return proof
         from sigstore.models import Bundle
@@ -444,6 +519,7 @@ class VerificationEngine:
         except Exception:
             raise HTTPException(422,"Invalid or unsupported Sigstore bundle.") from None
         proof["policy"]="Exact signer and issuer supplied locally. Identity redacted." if identity else "GitHub Actions signer repository and issuer compared with the recorded source; no workflow approval asserted."
+        proof["bundle"]=bundle_document
         try:
             verifier=Verifier.production(offline=True)
             if identity:
@@ -453,39 +529,52 @@ class VerificationEngine:
                 rules=policy.AllOf([policy.GitHubWorkflowRepository(build_repo), policy.OIDCIssuer("https://token.actions.githubusercontent.com")])
             else:
                 return {**proof,"reason":"An expected signer or GitHub source repository is required."}
-            proof["bundle"]=bundle_document
             if dsse:
                 typ,payload=verifier.verify_dsse(bundle,rules)
                 # Preserve signature success when a later artifact/source condition cannot pass.
                 proof["signature_status"]="Verified"
+                mark("signature",True,"Signed statement and identity accepted")
                 if typ!="application/vnd.in-toto+json":
                     return {**proof,"reason":"Unsupported signed statement type."}
                 statement=json.loads(payload)
                 proof["statement"]=statement
-                if not any(s.get("digest",{}).get("sha256")==digest for s in statement["subject"]):
-                    return {**proof,"status":"Failed","reason":"The signed subject does not match this artifact."}
-                # Verify the supported GitHub Actions SLSA v1 profile and its primary source.
-                if statement.get("_type")!="https://in-toto.io/Statement/v1" or statement.get("predicateType")!="https://slsa.dev/provenance/v1":
-                    return {**proof,"reason":"Signature verified; unsupported provenance statement."}
-                definition=statement["predicate"]["buildDefinition"]
-                if definition.get("buildType")!="https://actions.github.io/buildtypes/workflow/v1":
-                    return {**proof,"reason":"Unsupported SLSA build profile."}
+                subjects=[s.get("digest",{}).get("sha256","").lower() for s in statement["subject"]]
+                if not subjects or not any(subjects):
+                    return {**proof,"status":"Indeterminate","reason":"No SHA-256 subject in the signed statement."}
+                mark("subject",digest in subjects,", ".join(filter(None,subjects)))
+                if digest not in subjects:
+                    return {**proof,"status":"Failed","reason":"The statement signature passed, but its SHA-256 does not match the selected file."}
+                definition=statement.get("predicate",{}).get("buildDefinition",{})
+                profile=[statement.get("_type"),statement.get("predicateType"),definition.get("buildType")]
+                supported=profile==["https://in-toto.io/Statement/v1","https://slsa.dev/provenance/v1","https://actions.github.io/buildtypes/workflow/v1"]
+                steps["profile"].update(status="Verified" if supported else "Unsupported",observed=" / ".join(str(v or "Missing") for v in profile))
+                if not supported:
+                    return {**proof,"reason":"Signature verified. Unsupported provenance statement or build profile."}
                 workflow=definition["externalParameters"]["workflow"]
-                if not build_repo or not build_commit:
-                    return {**proof,"reason":"Signed file verified. Supply an expected build repository and commit to verify provenance."}
-                # Match the workflow source and its exact resolved dependency, including Git revision.
+                actual=repository(workflow["repository"])
+                steps["repository"]["observed"]=workflow["repository"]
+                if not build_repo:
+                    return {**proof,"status":"Indeterminate","reason":"No expected source repository."}
+                mark("repository",actual==build_repo,actual or workflow["repository"])
+                if actual!=build_repo:
+                    return {**proof,"status":"Failed","reason":"The signed repository differs from the expected source."}
                 uri="git+"+workflow["repository"]+"@"+workflow["ref"]
                 commits=[d.get("digest",{}).get("gitCommit","").lower() for d in definition.get("resolvedDependencies",[]) if d.get("uri")==uri]
-                if repository(workflow["repository"])!=build_repo or commits!=[build_commit]:
-                    return {**proof,"status":"Failed","reason":"Build repository or resolved source commit differs from expected."}
+                steps["commit"]["observed"]=", ".join(commits)
+                if not SHA.fullmatch(build_commit) or len(commits)!=1 or not SHA.fullmatch(commits[0]):
+                    return {**proof,"status":"Indeterminate","reason":"A complete expected commit and one signed workflow source commit are required."}
+                mark("commit",commits==[build_commit],commits[0])
+                if commits!=[build_commit]:
+                    return {**proof,"status":"Failed","reason":"The signed source commit differs from the expected commit."}
             else:
                 if data is None:
                     from sigstore.verify.verifier import Hashed
                     from sigstore_models.common.v1 import HashAlgorithm
                     data=Hashed(algorithm=HashAlgorithm.SHA2_256,digest=bytes.fromhex(digest))
                 verifier.verify_artifact(data,bundle,rules)
+                mark("signature",True,"Direct file signature and identity accepted")
                 return {**proof,"status":"Signature verified","signature_status":"Verified","reason":"Artifact signature and identity verified. Build provenance was not supplied."}
-            proof.update(status="Verified",reason="Signature, signer policy and artifact digest verified for the selected file only.")
+            proof.update(status="Verified",reason="The signed statement matches this file, the expected source repository and the commit.")
             entries=json.loads(raw).get("verificationMaterial",{}).get("tlogEntries",[])
             if entries and str(entries[0].get("logIndex","")).isdigit():
                 proof["log"]="https://search.sigstore.dev/?logIndex="+str(entries[0]["logIndex"])
@@ -493,7 +582,8 @@ class VerificationEngine:
             if "Ed25519 signatures can only be verified" in str(exc):
                 proof.update(status="Indeterminate",reason="This signature requires the full file bytes. Streaming verification does not support this signature type.")
             else:
-                proof.update(status="Failed",reason="The signature, certificate, log proof, identity or artifact did not pass verification.")
+                mark("signature",False,"Sigstore rejected this signature or identity policy")
+                proof.update(signature_status="Failed",status="Failed",reason="The signature, certificate, log proof, identity or artifact did not pass verification.")
         except Exception:
             proof.update(status="Indeterminate",reason="The verifier could not complete this check. Inspect the bundle and local trust data.")
         return proof

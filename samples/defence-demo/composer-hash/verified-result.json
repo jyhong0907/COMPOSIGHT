@@ -1,0 +1,24 @@
+{
+  "filename": "composer.phar",
+  "digest": "f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2",
+  "checksum_discovery": {
+    "searches": [
+      {
+        "url": "https://getcomposer.org/download/2.8.12/composer.phar.sha256sum",
+        "outcome": "Retrieved"
+      }
+    ],
+    "references": [
+      {
+        "value": "f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2",
+        "url": "https://getcomposer.org/download/2.8.12/composer.phar.sha256sum",
+        "basis": "Publisher version-specific checksum",
+        "filename": "composer.phar"
+      }
+    ],
+    "status": "Reference found"
+  },
+  "expected": "f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2",
+  "digest_status": "Digest match",
+  "expected_source": "Automatically retrieved publisher reference"
+}

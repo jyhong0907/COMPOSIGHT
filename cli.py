@@ -17,12 +17,11 @@ def exit_status(report, check_files=False):
     incomplete=False
     flagged=False
     for item in report["items"]:
-        flagged |= item["review"]["download"]=="Different" or item["references"] in ("Conflict","Branch differs","Different repository") or item.get("checks",{}).get("source_repository")=="Different"
-        incomplete |= item["references"]=="Skipped" or bool(item["review"]["gaps"]) or item["references"]=="Unable to compare"
+        review=item["review"]
+        flagged |= review["flagged"]
+        incomplete |= review["incomplete"]
         if check_files:
-            proof=item["proof"]
-            flagged |= proof.get("status")=="Failed" or proof.get("digest_status")=="Digest mismatch"
-            incomplete |= proof.get("status") not in ("Verified","Failed")
+            incomplete |= item["proof"].get("status") not in ("Verified","Failed")
     return 2 if incomplete else 1 if flagged else 0
 
 
@@ -36,12 +35,18 @@ def sarif(report, lock_path, code):
                 messages.append(("source-difference",finding["check"],finding))
         if item["references"] in ("Conflict","Branch differs","Different repository"):
             messages.append(("reference-difference",item["explanation"],item["pairs"]))
-        if item["proof"].get("status")=="Failed":
-            messages.append(("file-verification-failed",item["proof"].get("reason","Verification failed"),{}))
-        if item["review"]["gaps"] or item["references"] in ("Skipped","Unable to compare"):
-            messages.append(("incomplete-check","; ".join(item["review"]["gaps"]) or item["explanation"],{}))
-        if report["check_files"] and item["proof"].get("status") not in ("Verified","Failed"):
-            messages.append(("incomplete-check",item["proof"].get("reason","File verification incomplete"),{}))
+        checks=[item["proof"],*reversed(item.get("previous_proofs",[]))]
+        for i in item["review"]["file_failures"]:
+            proof=checks[i]
+            messages.append(("file-verification-failed",proof["display"]["summary"]+" / "+proof["display"]["digest"],
+                             {k:proof.get(k) for k in ("filename","digest","expected","steps","checked_at")}))
+        if item["review"]["incomplete"]:
+            reasons=list(item["review"]["gaps"])
+            reasons.extend(checks[i]["display"]["summary"] for i in item["review"]["file_incomplete"])
+            if report.get("check_files"):
+                required=[c for c in checks if c.get("batch")] or [item["proof"]]
+                reasons.extend(c.get("reason","File verification incomplete") for c in required if c.get("status") not in ("Verified","Failed"))
+            messages.append(("incomplete-check"," / ".join(reasons) or item["explanation"],{}))
         for rule,message,details in messages:
             results.append(dict(ruleId=rule,level="note" if rule=="incomplete-check" else "warning",
                 message=dict(text=f'{item["name"]} {item["version"]}: {message}'),
@@ -71,11 +76,13 @@ async def scan(args):
     if args.check_files:
         for item in report["items"]:
             if item["references"]=="Skipped":
+                item["proof"].update(retrieval_status="Skipped",reason=item["explanation"])
                 continue
             try:
                 item["proof"]=await retrieve_proof(item,{})
             except HTTPException as exc:
                 item["proof"].update(retrieval_status="Unsupported",reason=str(exc.detail))
+            item["proof"].update(checked_at=now(),batch=True)
     return summarize(report)
 
 

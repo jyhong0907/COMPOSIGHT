@@ -1,4 +1,5 @@
 import checksums
+from expectations import resolve, bind, options_for
 import asyncio
 import hashlib
 import io
@@ -14,6 +15,7 @@ from contextlib import closing
 import sqlite3
 import verification
 from pathlib import Path
+from email.message import Message
 from artifacts import ARTIFACT_LIMIT, zip_entries, member_digest, release_bundles, bundle_subject_matches
 from urllib.parse import unquote
 from review import summarize
@@ -129,15 +131,12 @@ async def check_archive_member(scan_id:int,index:int,request:Request):
     except (ValueError,AttributeError,TypeError,zipfile.BadZipFile,RuntimeError,NotImplementedError) as exc:
         raise HTTPException(422,str(exc)) from None
     report=await asyncio.to_thread(load,scan_id)
-    repo_input=options.get("build_repo","")
-    commit=options.get("build_commit","")
-    if not isinstance(repo_input,str) or not isinstance(commit,str):
-        raise HTTPException(422,"Repository and commit must be text.")
-    repo=github_repository(repo_input.strip()) or github_repository("https://github.com/"+repo_input.strip())
-    commit=commit.strip().lower()
-    if (repo_input and not repo) or (commit and not COMMIT.fullmatch(commit)):
-        raise HTTPException(422,"Enter a GitHub repository and full commit ID.")
-    result=await discover_uploaded_proof(report["items"][index],selected["digest"],selected["size"],selected["name"],"",repo,commit,"","")
+    repo,commit,identity,issuer=options_for(options)
+    item=report["items"][index]
+    if item["references"]=="Skipped":
+        raise HTTPException(422,item["explanation"])
+    result=await discover_uploaded_proof(item,selected["digest"],selected["size"],selected["name"],"",repo,commit,identity,issuer)
+    result=await checksums.apply(item,result,authenticate_github)
     result["container"]=dict(filename=entry["filename"],digest=entry["digest"],size=entry["size"],member=selected["name"],origin="User-uploaded ZIP")
     return await asyncio.to_thread(append_proof,scan_id,index,result)
 
@@ -185,7 +184,13 @@ def append_proof(scan_id,index,result):
         report=json.loads(row[0])
         if not 0<=index<len(report["items"]):
             raise HTTPException(404,"Package not found.")
-        store_proof(report["items"][index],result)
+        item=report["items"][index]
+        parent=result.get("container")
+        if parent and not any(saved.get("digest")==parent["digest"] for saved in [item["proof"],*item.get("previous_proofs",[])]):
+            archive=proof_for(None,b"","","","",parent["filename"],digest_value=parent["digest"],file_size=parent["size"])
+            archive.update(reason="Only the parent ZIP hash was calculated. Its contents have separate checks.",parent_only=True)
+            store_proof(item,archive)
+        store_proof(item,result)
         summarize(report)
         db.execute("UPDATE scans SET report=? WHERE scan_id=?",(json.dumps(report),scan_id))
         return report
@@ -227,7 +232,7 @@ async def scan(request:Request):
         raise HTTPException(422,"Invalid input. Check the selected files.") from None
 
     async def run():
-        report=dict(id=secrets.randbits(50),mode=s.mode,started=now(),title=title,rule=RULE,
+        report=dict(id=secrets.randbits(50),mode=s.mode,started=now(),title=title,rule=RULE,check_files=s.check_files,
                     scope=
                     "Public reference checks do not establish whether code is safe or was executed.",
                     items=[])
@@ -251,6 +256,7 @@ async def scan(request:Request):
                         item["proof"]=await retrieve_proof(item,{})
                     except HTTPException as exc:
                         item["proof"].update(retrieval_status="Unsupported",reason=exc.detail)
+                item["proof"]["batch"]=True
                 # Merge with checks saved from other tabs while the download was running.
                 await asyncio.to_thread(append_proof,report["id"],index,item["proof"])
                 yield event(total=len(targets),done=index+1,phase="files")
@@ -266,7 +272,7 @@ def history():
         # Preserve old scans while showing current review counts for recorded findings.
         r=summarize(json.loads(raw))
         items=r.pop("items")
-        r.update(count=len(items),outcome="Needs review" if r["coverage"]["review"] else "No flags")
+        r.update(count=len(items),outcome="Needs review" if r["coverage"]["review"] else "Incomplete" if r["coverage"]["incomplete"] else "No flags")
         output.append(r)
     return output
 
@@ -312,13 +318,29 @@ async def retrieve_saved_evidence(scan_id:int,index:int,request:Request):
         raise HTTPException(422,"Invalid file check.")
     report=await asyncio.to_thread(load,scan_id)
     proof=selected_proof(report,index,check)
+    if report["items"][index]["references"]=="Skipped":
+        raise HTTPException(422,"Public lookup excluded.")
     digest=proof.get("digest","")
     if not re.fullmatch("[a-f0-9]{64}",digest):
         raise HTTPException(422,"This check has no file digest.")
+    previous=proof.get("conditions",{})
+    repo,commit,identity,issuer=options_for(options)
+    if previous.get("identity_hash") and (hashlib.sha256(identity.encode()).hexdigest()!=previous["identity_hash"] or issuer!=previous["issuer"]):
+        raise HTTPException(422,"Re-enter the original signer and issuer in Advanced verification settings.")
+    if not previous and "Exact signer" in proof.get("policy","") and not identity:
+        raise HTTPException(422,"Re-enter the exact signer and issuer for this earlier check.")
     result=await discover_uploaded_proof(report["items"][index],digest,proof.get("size",0),proof.get("filename",""),
-        proof.get("expected",""),proof.get("expected_repository",""),proof.get("expected_commit",""),"","")
-    if proof.get("artifact_url"):
-        result["artifact_url"]=proof["artifact_url"]
+        proof.get("expected",""),repo or proof.get("expected_repository",""),
+        commit or ("" if repo and repo!=proof.get("expected_repository") else proof.get("expected_commit","")),identity,issuer)
+    for field in ("artifact_url","container","checksum_discovery","expected_source","reference_at"):
+        if field in proof:
+            result[field]=proof[field]
+    for field,value in (("repository",repo),("commit",commit)):
+        if field=="commit" and repo and repo!=proof.get("expected_repository"):
+            continue
+        if not value and result["conditions"][field] and result["conditions"][field]==proof.get("expected_"+field):
+            result["conditions"][field+"_from"]=previous.get(field+"_from","Saved file check")
+    bind(result,result["conditions"])
     return await asyncio.to_thread(append_proof,scan_id,index,result)
 
 @app.post("/api/proof-auto/{scan_id}/{index}")
@@ -340,25 +362,13 @@ async def automatic_proof(scan_id:int, index:int, request:Request):
     return await asyncio.to_thread(append_proof,scan_id,index,result)
 
 async def retrieve_proof(item,options):
-    # Reject invalid overrides instead of silently falling back to the lockfile.
-    for field in ("identity","issuer","build_repo","build_commit"):
-        if not isinstance(options.get(field,""),str):
-            raise HTTPException(422,field+" must be text.")
-    supplied_repo=options.get("build_repo","").strip()
-    repo_override=github_repository(supplied_repo) or github_repository("https://github.com/"+supplied_repo)
-    commit_override=options.get("build_commit","").strip().lower()
-    if supplied_repo and not repo_override:
-        raise HTTPException(422,"Enter a GitHub repository URL or owner/repository.")
-    if commit_override and not COMMIT.fullmatch(commit_override):
-        raise HTTPException(422,"Enter a full commit ID.")
-    if bool(options.get("identity")) != bool(options.get("issuer")):
-        raise HTTPException(422,"Provide both signer identity and issuer, or leave both empty.")
+    repo_override,commit_override,identity,issuer=options_for(options)
     # Use the same recorded archive and digest lookup for individual and bulk checks.
     record = item.get("lock_record") or item.get("registry_record") or {}
     download = record.get("download", {})
     url = record.get("raw", {}).get("dist", {}).get("url", "")
     repo = download.get("repository")
-    if not repo or not url or download.get("kind") not in ("commit", "named ref"):
+    if not repo or not url or download.get("kind") not in ("commit", "named ref","tag","branch"):
         raise HTTPException(422, "Automatic retrieval supports recognised GitHub archive URLs only.")
     result = dict(status="Unavailable", digest_status="Unavailable", retrieval_status="Lookup failed",
                   reason="Artifact retrieval did not complete.", artifact_url=url)
@@ -366,6 +376,8 @@ async def retrieve_proof(item,options):
         async with httpx.AsyncClient(timeout=20, follow_redirects=False, headers={"User-Agent":"Composight-local/1.0"},event_hooks={"request":[authenticate_github]}) as client:
             # GitHub archive API redirects to its public archive host.
             async with client.stream("GET", url) as response:
+                if response.is_error:
+                    response.raise_for_status()
                 if response.status_code not in (301,302,303,307,308):
                     raise ValueError("GitHub did not return a supported archive redirect.")
                 destination = response.headers.get("location", "")
@@ -375,8 +387,14 @@ async def retrieve_proof(item,options):
             # Stream archive bytes through SHA-256 to avoid holding a 500 MB file in memory.
             hasher = hashlib.sha256()
             size = 0
+            filename="GitHub archive"
             async with client.stream("GET", destination) as response:
                 response.raise_for_status()
+                disposition=Message()
+                disposition["Content-Disposition"]=response.headers.get("content-disposition","")
+                name=disposition.get_filename() or ""
+                if re.fullmatch(r"[A-Za-z0-9_.+-]{1,245}[.](?:zip|tar[.]gz)",name,re.I):
+                    filename=name
                 async for chunk in response.aiter_bytes():
                     size += len(chunk)
                     if size > 500 * 1024**2:
@@ -386,14 +404,14 @@ async def retrieve_proof(item,options):
                 raise ValueError("The downloaded artifact was empty.")
             # Query attestations for the exact downloaded bytes, scoped to the archive repository.
             digest = hasher.hexdigest()
-            result.update(digest=digest, digest_status="Observed only", filename="GitHub archive", size=size,
+            result.update(digest=digest, digest_status="Observed only", filename=filename, size=size,
                           retrieval_status="Attestation lookup failed", artifact_url=url,
                           reason="Downloaded the recorded archive. Its digest has been calculated; attestation lookup did not complete.")
-            discovered=await discover_uploaded_proof(item,digest,size,"GitHub archive","",repo_override,commit_override,options.get("identity",""),options.get("issuer",""))
+            discovered=await discover_uploaded_proof(item,digest,size,filename,"",repo_override,commit_override,identity,issuer)
             result.update(discovered,artifact_url=url)
             result=await checksums.apply(item,result,authenticate_github)
     except (httpx.HTTPError, ValueError, TypeError) as exc:
-        result["reason"] += " " + str(exc)[:200]
+        result["reason"] += " " + (type(exc).__name__ if isinstance(exc,httpx.HTTPError) else str(exc)[:200])
     # Store observations without claiming that a retrieved statement is verified.
     return result
 
@@ -407,12 +425,16 @@ async def discover_uploaded_proof(item, digest, size, filename, expected, build_
     candidates.append(item.get("lock_record",{}).get("download",{}).get("repository"))
     candidates.append(item.get("registry_record",{}).get("download",{}).get("repository"))
     candidates=list(dict.fromkeys(r for r in candidates if r))[:6]
-    result=proof_for(None,b"",identity,issuer,expected,filename,build_repo,build_commit,digest,size)
-    if not candidates:
-        return {**result,"retrieval_status":"Search location needed","reason":"No supported GitHub repository was identified. Enter the expected build repository or upload a bundle."}
     attempts=[]
     async with httpx.AsyncClient(timeout=20,headers={"User-Agent":"Composight-local/1.0"},event_hooks={"request":[authenticate_github]}) as client:
-        collector=Collector(client)
+        conditions=await resolve(item,build_repo,build_commit,identity,issuer,Collector(client))
+        expected_repo,commit=conditions["repository"],conditions["commit"]
+        if conditions["resolution_error"]:
+            attempts.append(dict(repository=expected_repo,status="Source commit unresolved",reason=conditions["resolution_error"],location="GitHub reference"))
+        candidates=list(dict.fromkeys(filter(None,[expected_repo,*candidates])))
+        result=bind(proof_for(None,b"",identity,issuer,expected,filename,expected_repo,commit,digest,size),conditions)
+        if not candidates:
+            return {**result,"retrieval_status":"Search location needed","reason":"No supported repository identified. Specify an expected repository or upload a bundle."}
         for repo in candidates:
             endpoint=f"https://api.github.com/repos/{repo}/attestations/sha256:{digest}"
             try:
@@ -422,32 +444,21 @@ async def discover_uploaded_proof(item, digest, size, filename, expected, build_
                     entries=[]
                 else:
                     response.raise_for_status()
-                    entries=response.json().get("attestations",[])
+                    entries=response.json().get("attestations")
+                    if not isinstance(entries,list):
+                        raise ValueError("Unexpected attestation response.")
                     attempts.append(dict(repository=repo,status="Attestation found" if entries else "No attestation found",url=endpoint))
                 # Release attachments are an additional location after a digest lookup is empty.
                 if not entries:
                     attachments,release_attempts=await release_bundles(client,repo,item["version"])
                     attempts.extend(release_attempts)
+                    if any(a.get("matching_assets",0)>a.get("checked_assets",0) for a in release_attempts):
+                        attempts.append(dict(repository=repo,status="Lookup inconclusive",reason="Release attachment limit reached."))
                     entries=[a for a in attachments if bundle_subject_matches(a["bundle"],digest)]
                     if entries:
                         attempts.append(dict(repository=repo,status="Attestation found",location="Matching release attachment"))
                 if not entries:
                     continue
-                expected_repo=build_repo or repo
-                commit=build_commit
-                basis="User-supplied repository and commit" if build_commit else ""
-                if not commit and github_repository(source.get("url"))==expected_repo:
-                    commit=str(source.get("reference") or "").lower()
-                    basis="Recorded package source"
-                if not COMMIT.fullmatch(commit or ""):
-                    # Resolve the public release tag independently of the attestation payload.
-                    try:
-                        observation=await collector.github(expected_repo,item["version"])
-                        commit=observation.get("commit","")
-                    except SourceError as exc:
-                        attempts.append(dict(repository=repo,status="Source commit unresolved",reason=str(exc),location="GitHub release tag"))
-                        commit=""
-                    basis="Current GitHub release tag in "+expected_repo
                 for entry in entries:
                     if not isinstance(entry,dict) or not entry.get("bundle"):
                         continue
@@ -456,16 +467,23 @@ async def discover_uploaded_proof(item, digest, size, filename, expected, build_
                     except HTTPException as exc:
                         attempts.append(dict(repository=repo,status="Unsupported evidence",reason=str(exc.detail),url=endpoint))
                         continue
-                    checked.update(expectation_basis=basis,discovery_repository=repo,
+                    bind(checked,conditions)
+                    attempts.append(dict(repository=repo,status=checked["status"],reason=checked.get("reason",""),location=entry.get("location",endpoint)))
+                    checked.update(discovery_repository=repo,
                                    evidence_location=entry.get("location",endpoint))
-                    if result["status"]=="Unavailable" or checked["status"]=="Verified":
+                    if not result.get("bundle") or checked["status"]=="Verified" or (checked.get("signature_status")=="Verified" and not result.get("signature_status")=="Verified"):
                         result=checked
                     if checked["status"]=="Verified":
                         return {**result,"retrieval_status":"Attestation found","searches":attempts}
-            except (httpx.HTTPError,ValueError,SourceError,KeyError) as exc:
-                attempts.append(dict(repository=repo,status="Lookup failed",reason=str(exc)[:160],url=endpoint))
+            except (httpx.HTTPError,ValueError,SourceError,KeyError,AttributeError,TypeError) as exc:
+                attempts.append(dict(repository=repo,status="Lookup failed",reason=type(exc).__name__ if isinstance(exc,httpx.HTTPError) else str(exc)[:160],url=endpoint))
     result["searches"]=attempts
-    result["retrieval_status"]="Attestation found" if any(a["status"]=="Attestation found" for a in attempts) else "Lookup inconclusive" if any(a["status"] in ("Lookup failed","Lookup inconclusive") for a in attempts) else "No attestation found"
+    if any(a["status"]=="Attestation found" for a in attempts):
+        result["retrieval_status"]="Attestation found"
+    elif any(a["status"] in ("Lookup failed","Lookup inconclusive","Attachment skipped","Unsupported attachment format") for a in attempts):
+        result["retrieval_status"]="Lookup inconclusive"
+    else:
+        result["retrieval_status"]="No attestation found"
     # Retain verifier-specific reasons instead of replacing them with a generic search message.
     if result["status"]=="Unavailable" and result.get("reason")=="No signed bundle supplied.":
         if any(a["status"]=="Unsupported evidence" for a in attempts):
@@ -502,25 +520,18 @@ async def proof(scan_id:int,index:int,request:Request):
     expected=request.headers.get("x-expected","").lower()
     if expected and not re.fullmatch("[0-9a-f]{64}",expected):
         raise HTTPException(422,"Expected SHA-256 must be 64 hexadecimal characters.")
-    identity,issuer=request.headers.get("x-identity",""),request.headers.get("x-issuer","")
-    if bool(identity) != bool(issuer):
-        raise HTTPException(422,"Provide both signer identity and issuer, or leave both empty.")
-    # Validate independent source expectations and retain a display name for the uploaded artifact.
-    repo_input=request.headers.get("x-build-repo","").strip()
-    build_repo=github_repository(repo_input) or github_repository("https://github.com/"+repo_input)
-    commit=request.headers.get("x-build-commit","").lower().strip()
-    if (repo_input and not build_repo) or (commit and not COMMIT.fullmatch(commit)):
-        raise HTTPException(422,"Enter a GitHub owner/repository and a full commit ID.")
-    # Use the recorded source as a transparent default for optional verification inputs.
-    source=(r["items"][index].get("lock_record",{}).get("raw",{}).get("source",{}) or
-            r["items"][index].get("registry_record",{}).get("raw",{}).get("source",{}))
-    build_repo=build_repo or github_repository(source.get("url"))
-    commit=commit or (source.get("reference","").lower() if COMMIT.fullmatch(str(source.get("reference",""))) else "")
+    build_repo,commit,identity,issuer=options_for({key:request.headers.get("x-"+key.replace("_","-"),"")
+        for key in ("identity","issuer","build_repo","build_commit")})
     filename=unquote(request.headers.get("x-artifact-name","")).replace("\\","/").split("/")[-1][:255]
     if request.headers.get("x-discover")=="1" and not bundle:
         result=await discover_uploaded_proof(r["items"][index],hasher.hexdigest(),size,filename,expected,build_repo,commit,identity,issuer)
     else:
-        result=await asyncio.to_thread(proof_for,None,bytes(bundle),identity,issuer,expected,filename,build_repo,commit,hasher.hexdigest(),size)
+        async with httpx.AsyncClient(timeout=20,event_hooks={"request":[authenticate_github]}) as client:
+            conditions=await resolve(r["items"][index],build_repo,commit,identity,issuer,Collector(client) if bundle else None)
+        result=bind(await asyncio.to_thread(proof_for,None,bytes(bundle),identity,issuer,expected,filename,
+            conditions["repository"],conditions["commit"],hasher.hexdigest(),size),conditions)
+        if expected:
+            result["reference_at"]=now()
     # Discover exact-file publisher checksums when no manual comparison value was supplied.
     if not expected:
         result=await checksums.apply(r["items"][index],result,authenticate_github)
@@ -530,20 +541,31 @@ def lines(r):
     yield "# Composight / "+r["title"]
     yield f'{r["started"]}   |   Rules {r["rule"]}   |   {len(r["items"])} packages'
     yield r["scope"]
-    yield "Coverage  "+json.dumps(r["coverage"])
+    yield "## Verification coverage"
+    yield "Package counts include comparisons with differences. Files are counted by SHA-256 within each package."
+    for name,value in r["coverage"].items():
+        yield "- "+name.replace("_"," ").capitalize()+"  "+str(value)
     for i in r["items"]:
         yield ""
         yield f'## {i["name"]} {i["version"]} / {i["group"]} / {i["relation"]}'
-        yield "Review  "+json.dumps(i["review"],ensure_ascii=True)
+        review=i["review"]
+        yield "Needs review  "+("Yes" if review["needs_review"] else "No")
+        yield "References  "+review["source"]+" / "+review["scope"]
+        yield "Distribution  "+review["download"]+" / Files  "+review["artifact"]
+        for finding in review["findings"]:
+            yield f'- {finding["rule"]} {finding["check"]} / {finding["status"]} / {finding["reason"]}'
+            yield "  "+str(finding["left"] or "Missing")+" vs "+str(finding["right"] or "Missing")
+        for gap in review["gaps"]:
+            yield "- R7  "+gap
         yield "Normalized release  "+i["normalized"]
         # Include both original values and normalized outcomes in text and PDF exports.
         for field in ("lock_record","registry_record","checks"):
             if i.get(field): yield field+"  "+json.dumps(i[field],ensure_ascii=True)
         if i.get("project_context"):
             yield "Project configuration and download  "+i["project_context"]
-        yield "References  "+i["references"]+" - "+i["explanation"]
+
         for p in i["pairs"]:
-            yield f'- {p["pair"]}   {p["outcome"]}   {p.get("kind", "")}   {p["reason"]}'
+            yield f'- {p["rule"]} {p["pair"]}   {p["outcome"]}   {p.get("kind", "")}   {p["reason"]}'
         for e in i["evidence"]:
             yield "### "+e["source"]+"  "+e.get("tag","")+"  "+e.get("repository","")
             yield "Raw  "+e["raw"]+"   Commit  "+e["commit"]
@@ -557,11 +579,18 @@ def lines(r):
             for c in e.get("chain",[]): yield "Tag object  "+c["url"]+"  "+c["checked"]+"  "+c["cache"]
         if i.get("relationship"):
             yield "GitHub relationship  "+json.dumps(i["relationship"])
-        for previous in i.get("previous_proofs",[]):
-            yield "Previous file check  "+json.dumps(previous)
-        yield "### Latest artifact and provenance"
-        for k,v in i["proof"].items():
-            if v: yield "- "+k.replace("_"," ").title()+"  "+str(v)
+        for saved in [i["proof"],*reversed(i.get("previous_proofs",[]))]:
+            if not saved.get("digest") and not saved.get("retrieval_status"):
+                continue
+            yield "### "+saved.get("filename","Archive attempt")+" / "+saved["display"]["summary"]
+            yield "Needs review  "+("Yes" if saved["needs_review"] else "No")
+            yield "SHA-256  "+saved["display"]["digest"]+" / Signature  "+saved["display"]["signature"]+" / Build provenance  "+saved["display"]["provenance"]
+            for k in ("checked_at","artifact_url","container","digest","expected","expected_source","reference_at",
+                      "checksum_discovery","conditions","retrieval_status","reason","searches","evidence_location"):
+                if saved.get(k):
+                    yield "- "+k.replace("_"," ").capitalize()+"  "+str(saved[k])
+            for step in saved.get("steps",{}).values():
+                yield f'- {step["label"]} / {step["status"]} / Expected {step["expected"] or "-"} / Observed {step["observed"] or "-"}'
 
 def pdf(r):
     output=io.BytesIO()

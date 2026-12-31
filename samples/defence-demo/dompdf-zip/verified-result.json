@@ -1,0 +1,25 @@
+{
+  "filename": "dompdf-3.1.6.zip",
+  "digest": "05df8ee4907325ed2e09a139de9784325f761b43a049297155499270163ac94d",
+  "checksum_discovery": {
+    "searches": [
+      {
+        "url": "https://api.github.com/repos/dompdf/dompdf/releases/tags/v3.1.6",
+        "outcome": "Retrieved"
+      }
+    ],
+    "references": [
+      {
+        "value": "05df8ee4907325ed2e09a139de9784325f761b43a049297155499270163ac94d",
+        "url": "https://api.github.com/repos/dompdf/dompdf/releases/tags/v3.1.6",
+        "basis": "GitHub release asset digest",
+        "filename": "dompdf-3.1.6.zip",
+        "repository": "dompdf/dompdf"
+      }
+    ],
+    "status": "Reference found"
+  },
+  "expected": "05df8ee4907325ed2e09a139de9784325f761b43a049297155499270163ac94d",
+  "digest_status": "Digest match",
+  "expected_source": "Automatically retrieved publisher reference"
+}

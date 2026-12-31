@@ -21,11 +21,11 @@ The dashboard uses `ScanService.batches()` to stream progress. The CLI uses `Sca
 
 Saved evidence and findings remain JSON-compatible dictionaries. The paper's domain diagram can describe those concepts, but it should not claim that dedicated `Evidence` and `Finding` Python classes already exist. The concrete methods also differ from the original conceptual UML method names. `Collector` is a concrete shared transport, rather than an abstract class.
 
-## Intentionally unchanged behaviour
+## Current behaviour
 
 - No automatic private-package detection or new private-prefix setting was added.
 - Rule 1.1 qualifies commit comparisons by repository identity. Normalised GitHub names are used for same-name observations; when multiple names are involved, available numeric GitHub IDs distinguish renames/redirects from different repositories. Missing identity does not establish a match. A fork relationship is contextual information, not repository identity or approval.
-- Attestation locations, supported profiles and identity conditions are unchanged.
+- Rule 1.3 resolves verification conditions in `expectations.py` before searching for attestations. `checksums.py` records the applicable reference and its source. `ResultClassifier.summarize()` aggregates every saved check for the dashboard and exports. See [verification rules](RULES.md).
 - Report exports and database formats are unchanged.
 
 ## Validation

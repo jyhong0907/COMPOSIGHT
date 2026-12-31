@@ -1,6 +1,6 @@
 """Normalise recorded GitHub identities without contacting uploaded URLs."""
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 
 COMMIT = re.compile(r"[0-9a-fA-F]{40}")
 SLUG = r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
@@ -35,6 +35,22 @@ class EvidenceNormalizer:
                     commit = bool(COMMIT.fullmatch(selector))
                     download.update(repository=match[1].lower(),selector=selector.lower() if commit else selector,
                                     kind="commit" if commit else "named ref",archive=match[2])
+            if url.scheme == "https" and url.netloc.lower()=="github.com" and not url.query and not url.fragment:
+                match = re.fullmatch(r"/("+SLUG+r")/archive/(.+?)(\.tar\.gz|\.zip)",url.path)
+                if match and github_repository("https://github.com/"+match[1]):
+                    selector=unquote(match[2])
+                    kind="named ref"
+                    for prefix,label in (("refs/tags/","tag"),("refs/heads/","branch")):
+                        if selector.startswith(prefix):
+                            selector=selector[len(prefix):]
+                            kind=label
+                            break
+                    if selector and all(x not in ("", ".", "..") for x in selector.split("/")):
+                        if COMMIT.fullmatch(selector):
+                            selector,kind=selector.lower(),"commit"
+                        download.update(repository=match[1].lower(),selector=selector,kind=kind,
+                                        archive="zipball" if match[3]==".zip" else "tarball")
+            download["reason"] = "" if download.get("repository") else ("Distribution URL missing." if not dist.get("url") else "Unsupported or ambiguous distribution URL.")
         except (ValueError,TypeError,AttributeError):
             pass  # Keep malformed or unsupported download addresses as unknown evidence.
         return dict(path=path,raw=raw,source_repository=github_repository(source.get("url")),download=download)
